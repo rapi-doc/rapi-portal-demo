@@ -11,10 +11,10 @@
     "pages": "node build-pages.mjs"
   },
   "dependencies": {
-    "@rapidoc/cli": "^1.0.0",
-    "@rapidoc/mock": "^1.0.0",
-    "@rapidoc/portal": "^1.0.0",
-    "@rapidoc/server": "^1.0.0",
+    "@rapidoc/cli": "^1.1.0",
+    "@rapidoc/mock": "^1.1.0",
+    "@rapidoc/portal": "^1.1.0",
+    "@rapidoc/server": "^1.1.0",
     "yaml": "^2.8.1"
   }
 }
