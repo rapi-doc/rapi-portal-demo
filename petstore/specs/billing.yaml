@@ -1,0 +1,186 @@
+openapi: 3.1.0
+info:
+  title: Billing API
+  version: 1.2.0
+  summary: Invoices, payments and refunds.
+  description: |
+    This API has no code behind it. [RapiMock](https://mock.rapidocui.com) answers from this spec alone, which has no
+    examples, so the data is made up from the schemas. It checks permissions like the other APIs, and keeps nothing.
+servers:
+  - url: https://mockdemo.rapidocui.com/billing
+    description: The live demo
+  - url: http://localhost:4010/billing
+    description: On your computer (npm run backend)
+tags:
+  - name: Invoices
+  - name: Payments
+security:
+  - oauth2: [read:billing]
+paths:
+  /invoices:
+    get:
+      operationId: listInvoices
+      summary: List invoices
+      tags: [Invoices]
+      parameters:
+        - { name: status, in: query, description: Only these, schema: { type: string, enum: [open, paid, refunded] } }
+      responses:
+        "200":
+          description: Invoices
+          content:
+            application/json:
+              schema: { type: array, minItems: 2, maxItems: 5, items: { $ref: "#/components/schemas/Invoice" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /invoices/{invoiceId}:
+    get:
+      operationId: getInvoice
+      summary: Read an invoice
+      tags: [Invoices]
+      parameters:
+        - $ref: "#/components/parameters/InvoiceId"
+      responses:
+        "200":
+          description: The invoice
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Invoice" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /invoices/{invoiceId}/lines:
+    get:
+      operationId: listInvoiceLines
+      summary: List an invoice's lines
+      description: The lines are part of the invoice now. Read the invoice instead.
+      deprecated: true
+      tags: [Invoices]
+      parameters:
+        - $ref: "#/components/parameters/InvoiceId"
+      responses:
+        "200":
+          description: The lines
+          content:
+            application/json:
+              schema: { type: array, minItems: 1, maxItems: 4, items: { $ref: "#/components/schemas/Line" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /payments:
+    post:
+      operationId: pay
+      summary: Pay an invoice
+      tags: [Payments]
+      security:
+        - oauth2: [write:billing]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewPayment" }
+      responses:
+        "201":
+          description: Paid
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /refunds:
+    post:
+      operationId: refund
+      summary: Refund a payment
+      tags: [Payments]
+      security:
+        - oauth2: [write:billing]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paymentId, reason]
+              properties:
+                paymentId: { type: string, pattern: "^pay-[0-9]{4}$" }
+                reason: { type: string, enum: [returned, duplicate, mistake] }
+      responses:
+        "201":
+          description: Refunded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        "400": { $ref: "#/components/responses/Invalid" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+components:
+  parameters:
+    InvoiceId: { name: invoiceId, in: path, required: true, description: "From **List invoices**", schema: { type: string, pattern: "^inv-[0-9]{4}$" } }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Send the same key again after a timeout, and the call is not made twice.
+      schema: { type: string, format: uuid }
+  responses:
+    Unauthorized:
+      description: Not signed in, or the token has expired
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    Forbidden:
+      description: Signed in, without the permission this call needs
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    NotFound:
+      description: Nothing has that ID
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    Invalid:
+      description: The request is not valid
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: "Signed in to this portal, you don't need this: **Try** sends your token."
+      flows:
+        authorizationCode:
+          authorizationUrl: https://rapidocui.us.auth0.com/authorize
+          tokenUrl: https://rapidocui.us.auth0.com/oauth/token
+          scopes:
+            read:billing: See invoices
+            write:billing: Take payments and refund them
+  schemas:
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        title: { type: string, examples: [Not found] }
+        status: { type: integer, examples: [404] }
+        detail: { type: string }
+    Line:
+      type: object
+      required: [text, price]
+      properties:
+        text: { type: string, enum: [Check-up, Vaccination, X-ray, Pet food, Leash] }
+        price: { type: number, minimum: 5, maximum: 200, multipleOf: 0.5 }
+    Invoice:
+      type: object
+      required: [id, status, dueDate, lines]
+      properties:
+        id: { type: string, pattern: "^inv-[0-9]{4}$" }
+        status: { type: string, enum: [open, paid, refunded] }
+        dueDate: { type: string, format: date }
+        lines: { type: array, minItems: 1, maxItems: 4, items: { $ref: "#/components/schemas/Line" } }
+    NewPayment:
+      type: object
+      required: [invoiceId, amount]
+      properties:
+        invoiceId: { type: string, pattern: "^inv-[0-9]{4}$" }
+        amount: { type: number, exclusiveMinimum: 0, maximum: 2000 }
+    Payment:
+      type: object
+      required: [id, status, amount]
+      properties:
+        id: { type: string, pattern: "^pay-[0-9]{4}$" }
+        status: { type: string, enum: [paid, refunded] }
+        amount: { type: number, minimum: 5, maximum: 2000 }

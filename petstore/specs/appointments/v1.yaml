@@ -1,0 +1,74 @@
+openapi: 3.1.0
+info:
+  title: Appointments API
+  version: 1.0.0
+  summary: The first version. Use version 2 for new work.
+  description: |
+    Version 1 lists whole days and has no patients. It still answers, and version 2 replaces all of it.
+servers:
+  - url: https://mockdemo.rapidocui.com/appointments/v1
+    description: The live demo
+  - url: http://localhost:4010/appointments/v1
+    description: On your computer (npm run backend)
+tags:
+  - name: Vets
+  - name: Bookings
+security:
+  - oauth2: [read:appointments]
+paths:
+  /vets:
+    get:
+      operationId: listVetNames
+      summary: List the vets' names
+      tags: [Vets]
+      deprecated: true
+      responses:
+        "200":
+          description: The names
+          content:
+            application/json:
+              schema: { type: array, items: { type: string } }
+              example: [Dr. Ana Reyes, Dr. Sam Okafor, Dr. Kim Rush]
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /days:
+    get:
+      operationId: listDays
+      summary: List the days with a free slot
+      tags: [Bookings]
+      deprecated: true
+      responses:
+        "200":
+          description: Days
+          content:
+            application/json:
+              schema: { type: array, items: { type: string, format: date } }
+              example: ["2027-03-01", "2027-03-02"]
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+components:
+  responses:
+    Unauthorized:
+      description: Not signed in, or the token has expired
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+    Forbidden:
+      description: Signed in, without the permission this call needs
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: "Signed in to this portal, you don't need this: **Try** sends your token."
+      flows:
+        authorizationCode:
+          authorizationUrl: https://rapidocui.us.auth0.com/authorize
+          tokenUrl: https://rapidocui.us.auth0.com/oauth/token
+          scopes:
+            read:appointments: See vets, slots and bookings
+  schemas:
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        title: { type: string, examples: [Not found] }
+        status: { type: integer, examples: [404] }
+        detail: { type: string }

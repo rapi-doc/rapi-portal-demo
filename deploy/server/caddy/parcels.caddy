@@ -1,0 +1,4 @@
+# The earlier demo, Rapid Parcels: its address leads to the Petstore
+parcels.rapidocui.com {
+	redir https://petstore.rapidocui.com/ permanent
+}

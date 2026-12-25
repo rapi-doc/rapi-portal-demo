@@ -1,0 +1,14 @@
+---
+title: Adopt and vaccinate
+description: From the shelter to the clinic, across three APIs.
+---
+
+A pet from a shelter goes through three APIs: Shelters, Appointments and Clinic. Sign in as the **store manager** to run the whole way.
+
+{% workflow document="adopt-and-vaccinate" id="adoptAndVaccinate" title="Adopt and vaccinate" /%}
+
+The first step decides the rest. Pepper (`li-1`) has had no vaccination, so all five steps run. Change `listingId` to `li-2` and run it again: Scout is vaccinated, and the workflow ends after one step.
+
+{% callout type="tip" title="Adopted already?" %}
+A pet can be adopted once. [Reset my data](/apis/petstore/demo/) puts Pepper and Scout back in the shelter.
+{% /callout %}

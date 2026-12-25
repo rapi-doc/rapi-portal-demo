@@ -1,0 +1,48 @@
+---
+title: Petstore Developers
+description: Buy a pet, book its check-up and keep its health records.
+template: splash
+hero:
+  layout: stacked
+  title: A pet store that also runs a clinic
+  tagline: Buy a pet, book its check-up, keep its health records. Five APIs, one sign-in, and an API that really answers.
+  actions:
+    - text: Order a pet
+      link: /docs/store/order-a-pet/
+      icon: right-arrow
+    - text: Sign in as...
+      link: /docs/sign-in-as/
+      variant: secondary
+    - text: How this portal is made
+      link: /docs/behind/why-this-demo/
+      variant: minimal
+---
+
+## Five APIs
+
+{% card-grid columns=2 %}
+{% card title="Petstore" icon="storefront" href="/apis/petstore/" %}
+Pets, orders and users: the API you may know already. Open to everyone.
+{% /card %}
+{% card title="Appointments" icon="calendar" href="/apis/appointments/" %}
+Vets, free slots and bookings, in two versions. For pet owners and vets.
+{% /card %}
+{% card title="Clinic" icon="heartbeat" href="/apis/clinic/" %}
+Patients, visits, vaccinations and X-rays. Owners read, vets write.
+{% /card %}
+{% card title="Shelters" icon="house" href="/apis/shelters/" %}
+Pets for adoption from partner shelters.
+{% /card %}
+{% card title="Billing" icon="receipt" href="/apis/billing/" %}
+Invoices, payments and refunds. For the store manager.
+{% /card %}
+{% card title="Not signed in?" icon="lock" href="/docs/sign-in-as/" %}
+Four of the five have a lock. Pick a test account and watch it go.
+{% /card %}
+{% /card-grid %}
+
+## Call it now
+
+No sign-in, no key. Press **Try**.
+
+{% api-operation api="petstore" path="/pet/findByStatus" method="get" /%}

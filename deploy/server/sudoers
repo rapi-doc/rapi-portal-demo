@@ -1,0 +1,2 @@
+# The deploy user may restart and inspect the two demo services, nothing else.
+deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart petstore.service, /usr/bin/systemctl restart petstore-api.service, /usr/bin/systemctl status petstore.service, /usr/bin/systemctl status petstore-api.service

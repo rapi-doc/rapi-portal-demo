@@ -1,0 +1,22 @@
+---
+title: Order a pet
+description: Three calls anyone can make, by hand or as one workflow.
+---
+
+Ordering takes one call. The two around it find the pet and check the order.
+
+## By hand
+
+{% api-operation api="petstore" path="/store/order" method="post" title="Order a pet" /%}
+
+Send it twice for the same pet: the second answer is `409`, because the pet is `pending` now.
+
+## As a workflow
+
+The workflow does all three calls, and passes the pet's `id` and the order's `id` along. If someone orders the pet first, it goes back and finds another. Press **Run workflow**.
+
+{% workflow document="order-a-pet" id="orderPet" title="Order a pet" /%}
+
+{% callout type="info" title="Not signed in" %}
+Your order is in the store everyone shares, so the pet is free again after five minutes. Signed in, it stays ordered.
+{% /callout %}

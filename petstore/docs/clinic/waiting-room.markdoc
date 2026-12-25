@@ -1,0 +1,17 @@
+---
+title: Waiting room
+description: A stream of events, one for each patient that is called.
+---
+
+The waiting room is a stream: the connection stays open, and an event arrives each time a patient is called. Press **Try** and watch them come in. This demo sends five, a second apart.
+
+{% api-operation api="appointments" path="/waiting-room" method="get" /%}
+
+In a browser, read it with `fetch`, because `EventSource` can't send a token:
+
+```js
+const res = await fetch("https://mockdemo.rapidocui.com/appointments/v2/waiting-room", {
+  headers: { Authorization: `Bearer ${token}` },
+});
+for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) console.log(chunk);
+```

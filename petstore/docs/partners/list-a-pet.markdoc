@@ -1,0 +1,18 @@
+---
+title: List a pet
+description: Put a pet from your shelter in front of the store's customers.
+---
+
+{% api-operation api="shelters" path="/listings" method="post" title="List a pet" /%}
+
+## Read your listings from a server
+
+Reading takes a sign-in **or** your partner key, so a server can do it without a person:
+
+```sh
+curl https://mockdemo.rapidocui.com/shelters/listings -H "X-Partner-Key: demo-partner-key"
+```
+
+{% callout type="lock" title="Only in a demo" %}
+A real key is a secret: it stays on your server and out of your docs. This one opens one list of made-up pets.
+{% /callout %}

@@ -1,0 +1,31 @@
+---
+title: Book a check-up
+description: Two APIs, one booking, and a slot someone else wants too.
+---
+
+The pet comes from the [Clinic API](/apis/clinic/), and the slot from the [Appointments API](/apis/appointments/). Sign in as a **pet owner** to run it.
+
+{% workflow document="book-a-checkup" id="bookCheckup" title="Book a check-up" /%}
+
+## When the slot is gone
+
+Run it as it is and look at the log: the first booking gets `409`. The vet is Dr. Rush, who is in demand, and someone else took the slot a moment earlier. The workflow goes back, lists the slots again and books the next one.
+
+Your own client needs the same loop:
+
+```js
+async function book(patientId, vetId) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const [slot] = await get(`/vets/${vetId}/slots`);
+    const res = await post("/bookings", { patientId, slotId: slot.id });
+    if (res.status !== 409) return res.json();
+  }
+  throw new Error("No luck. Try another vet.");
+}
+```
+
+## Cancel it
+
+The slot goes back on the list.
+
+{% api-operation api="appointments" path="/bookings/{bookingId}" method="delete" collapsed=true /%}
