@@ -335,4 +335,4 @@ components:
       properties:
         vaccine: { type: string, enum: [rabies, parvo, flu] }
         givenOn: { type: string, format: date, description: Today when left out, examples: ["2027-03-01"] }
-        dueOn: { type: string, format: date, readOnly: true, description: A year later }
+        dueOn: { type: string, format: date, readOnly: true, description: A year later, examples: ["2028-03-01"] }
