@@ -60,7 +60,7 @@ apis:
 #     - "./specs/api-v1.yaml"
 
 rapidoc:
-  render-style: "focused"
+  render-style: "tag"
   schema-style: "tree"
 
 # Each docs page is also published as Markdown, with /llms.txt for AI tools and "Copy page" buttons.

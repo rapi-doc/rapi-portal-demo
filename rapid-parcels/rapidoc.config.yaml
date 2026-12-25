@@ -119,7 +119,6 @@ footer:
       href: https://github.com/rapi-doc/RapiDoc
   copyright: Rapid Parcels is a fictional company. Demo portal for RapiDoc.
 rapidoc:
-  render-style: read
   schema-style: tree
 
 # Sign-in and access rules (demo-scenario.md, section 5). Served with `rapidoc serve`; the client ID and
