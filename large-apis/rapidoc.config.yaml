@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../rapidoc/packages/rapidoc-portal/schema.json
+# Large APIs: two of the largest public OpenAPI specs in one portal, to show what the portal does with them.
+# The guides explain each setting: docs/how-we-made-it-fast.mdx and docs/tune-your-portal.mdx.
+site:
+  title: Large APIs
+  description: GitHub's and Stripe's APIs in a RapiDoc portal. See how a huge OpenAPI spec opens in a fraction of a second, and what it costs.
+  logo:
+    src: /logo.svg
+    text: Large APIs
+  favicon: /logo.svg
+  # Copies of other companies' docs: they must not compete with the originals in a search
+  noindex: true
+  banner:
+    message: An unofficial demo of RapiDoc Portal, not affiliated with GitHub or Stripe. Try is off.
+theme:
+  mode: auto
+header:
+  links:
+    - label: RapiDoc Portal
+      href: https://portal.rapidocui.com/
+    - label: See the difference
+      href: /docs/compare
+      style: primary
+navigation:
+  - label: How it works
+    icon: book
+    items:
+      - compare
+      - how-we-made-it-fast
+      - tune-your-portal
+  - label: GitHub
+    icon: code
+    api: github
+  - label: Stripe
+    icon: code
+    api: stripe
+apis:
+  # splitByTag and prerender are left at `auto`, their default. scripts/measure.mjs changes them, and
+  # render-style, to measure each step of the guide.
+  - id: github
+    title: GitHub API
+    description: The REST API and webhooks of GitHub Enterprise Server 3.9, from an 8.7 MB spec.
+    spec: ./specs/github.yaml
+  - id: stripe
+    title: Stripe API
+    description: Fewer operations than GitHub, with much deeper schemas.
+    spec: ./specs/stripe.yaml
+rapidoc:
+  # Nobody should type a real GitHub or Stripe key into a demo
+  allow-try: "false"
+  allow-authentication: "false"
+llms: false
+footer:
+  columns:
+    - title: This demo
+      links:
+        - { label: How we made it fast, href: /docs/how-we-made-it-fast }
+        - { label: Tune your own portal, href: /docs/tune-your-portal }
+        - { label: Source, href: "https://github.com/rapi-doc/rapi-portal-demo/tree/main/large-apis" }
+    - title: RapiDoc
+      links:
+        - { label: Performance tests, href: "https://rapidocui.com/tests/performance/" }
+        - { label: RapiDoc Portal docs, href: "https://portal.rapidocui.com/" }
+        - { label: More demos, href: "https://demo.rapidocui.com/" }
+  copyright: The GitHub and Stripe specs are published by their owners under the MIT License. An unofficial demo by RapiDoc.

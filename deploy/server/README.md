@@ -1,5 +1,9 @@
 # The demo server
 
+> **Not used by any example here now.** The Rapid Parcels demo was removed from this repository, with the workflow that
+> deployed it (`deploy-server.yml`). The server keeps running its last deploy until someone stops it. These notes and
+> `deploy.sh` stay for the next demo with sign-in, which has to change the folder and service names in them.
+
 Rapid Parcels runs on a managed VPS sponsored by [Simafri](https://www.simafri.com/en/managed-vps/)
 (Ubuntu 24.04, 2 vCPU, 4 GB): `parcels.rapidocui.com` is the portal with sign-in (`rapidoc serve`) and
 `mockdemo.rapidocui.com` the mock API that checks its access tokens (`rapidoc mock`). The other examples are

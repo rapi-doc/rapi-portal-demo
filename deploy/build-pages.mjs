@@ -1,6 +1,5 @@
 // Builds the GitHub Pages site into ../_site: the landing page (../site/) at the root and each
-// static example in its own folder, served under <PAGES_URL>/<folder>/. Rapid Parcels needs
-// `rapidoc serve` for sign-in, so it runs on a server (server/README.md) and the landing page links there.
+// static example in its own folder, served under <PAGES_URL>/<folder>/.
 //
 //   npm ci --prefix deploy && node deploy/build-pages.mjs
 //
@@ -12,7 +11,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseDocument } from "yaml";
 
-const PORTALS = ["bookstore", "cosmo-cargo"];
+const PORTALS = ["large-apis"];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");

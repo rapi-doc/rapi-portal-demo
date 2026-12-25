@@ -1,0 +1,91 @@
+---
+title: How we made it fast
+description: Four steps that take GitHub's API reference from five seconds to a quarter of a second, what each one costs, and why we designed it this way.
+---
+
+import StepsTable from '../components/StepsTable.astro';
+import { page, site } from '../data/figures.js';
+
+export const step = (variant) => page('github', 'gists', variant);
+
+Open an API reference for a huge API and you usually wait. The browser downloads a spec of several megabytes, parses it, works out every schema and draws a thousand operations. You came to read one of them.
+
+We wanted that page to open like any other page. Here is how we got there with GitHub's spec: 8.7 MB, 908 operations and 219 webhook events. Each step fixes the problem the one before left behind.
+
+<StepsTable />
+
+Steps 2 to 4 are what a RapiDoc portal does by default. This demo sets none of them.
+
+## Step 1: everything on one page
+
+In the `read` style, RapiDoc draws the whole API as one long document. That is pleasant for a small API: you scroll, you search with the browser, everything is there.
+
+For GitHub it means drawing over 1,100 operations before you can read the first. It takes {step('read').content}.
+
+## Step 2: draw only what is read
+
+Nobody reads a thousand operations in one sitting. They read the ones about gists, or about releases. So the `tag` style shows one tag at a time, with all its operations in full.
+
+- **What changed:** {step('read').content} became {step('tag').content}.
+- **What didn't:** the download. The browser still fetches and parses the whole spec.
+
+That was the first lesson: drawing cost more than downloading. If you change one setting, change this one.
+
+**Why a tag, and not a single operation?** Readers compare. You look at "create" and then at "update", or check which call returns the ID you need. With a tag on the page, that is a scroll and not another load.
+
+## Step 3: load only what is drawn
+
+Now the page shows 20 or so operations and still loads all of them. So the portal cuts the spec up when it is built: each tag's page has the operations of that tag and the schemas they use, and nothing else.
+
+- **What changed:** {step('tag').ready} became {step('split').ready}, and the download fell from {step('tag').download} to {step('split').download}.
+- **What it costs:** disk space. A schema that ten tags use is in ten pages, and the built site grew from {site('github', 'tag').size} to {site('github', 'split').size}.
+
+**Why copy schemas into every page, and not share them in a file?** Sharing would save space, but every page would wait for a second request, and the shared file would grow back into the thing we just split. Disk space on a static host is cheap. Your reader's time isn't.
+
+**Does moving to another tag get slower?** It is a page load now, so we start it early: the portal fetches a tag's page when you point at its link.
+
+## Step 4: put the content in the HTML
+
+At this point the page still starts empty, and RapiDoc draws it. That short gap is most of what is left, and it is all a search engine or an AI tool sees if it runs no JavaScript.
+
+So the portal writes the operations into the page itself. The browser shows them as it would any HTML, and RapiDoc takes over when its script arrives.
+
+- **What changed:** content shows after {step('default').content}, down from {step('split').content}.
+- **What it costs:** RapiDoc is ready a little later, {step('default').ready} against {step('split').ready}, because there is more HTML to read. The site grew again, to {site('github', 'default').size}.
+
+We think that is a good trade. People read first and click later.
+
+**Why does nothing jump when RapiDoc takes over?** The HTML comes from the same templates the component uses. There is no second renderer to keep in step with the first.
+
+**Why isn't everything in the HTML?** Googlebot reads [the first 2 MB of a page](https://developers.google.com/search/docs/crawling-indexing/googlebot). So a page has at most 1.5 MB of operations in its HTML, and one that needs more leaves out the schemas first. Here that is {site('github', 'default').pagesWithLess} of {site('github', 'default').pages} GitHub tags. In the browser you always see everything.
+
+## The step you can't skip
+
+Could we have pre-rendered in step 2 and skipped the splitting? We measured that too:
+
+- Content shows after {step('prerenderOnly').content}, just as fast.
+- RapiDoc is ready after {step('prerenderOnly').ready}, about as slow as before.
+
+The page looks finished, but its tabs and search don't answer yet. A page that looks ready and isn't is worse than one that is honestly loading. Pre-rendering is worth it because the split comes first.
+
+## What didn't solve itself
+
+**Stripe has no tags.** Its spec lists 644 operations and puts none of them in a group. There is nothing to split by, so nothing gets faster. We grouped them by path, which gave 80 tags.
+
+**Stripe's schemas are very deep.** Even a tag with a few operations refers to customers, charges, invoices and most of what they contain. For {site('stripe', 'default').pagesWithLess} of its {site('stripe', 'default').pages} tags the full schemas are too much for the HTML, so they have titles, descriptions and parameters there. Readers still get the complete reference.
+
+**GitHub's biggest tags were too big.** `repos` alone has 163 operations. We split the five largest by GitHub's own subcategories, and gave each webhook event a tag.
+
+None of this changed an operation. If your API is large, good tags do more for it than any setting: they decide what a page is.
+
+## When you don't need this
+
+- **Your spec is under 1 MB.** The portal doesn't split it, because loading all of it is quick enough.
+- **Readers must always get the live spec.** A spec given as a URL is loaded by the reader's browser, so it can't be cut up beforehand.
+- **You want one long document** to print or to search with the browser. Use `read`, and accept the wait on a large API.
+
+## Check our numbers
+
+The numbers on this page come from [a script in this demo's repository](https://github.com/rapi-doc/rapi-portal-demo/blob/main/large-apis/scripts/measure.mjs). It builds each step and writes the file these tables are made from, so it and the page can't disagree.
+
+They compare RapiDoc with itself. For your own device and connection, [time both in your browser](/docs/compare).

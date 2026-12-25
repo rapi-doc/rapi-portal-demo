@@ -1,0 +1,241 @@
+{
+  "measured": "2026-12-25",
+  "versions": {
+    "portal": "2.1.0",
+    "rapidoc": "16.0.1",
+    "chrome": "159.0.8154.113"
+  },
+  "network": "10 Mbps, 40 ms",
+  "runs": 5,
+  "variants": {
+    "read": {
+      "render-style": "read",
+      "splitByTag": false,
+      "prerender": false
+    },
+    "tag": {
+      "render-style": "tag",
+      "splitByTag": false,
+      "prerender": false
+    },
+    "split": {
+      "render-style": "tag",
+      "splitByTag": "auto",
+      "prerender": false
+    },
+    "default": {
+      "render-style": "tag",
+      "splitByTag": "auto",
+      "prerender": "auto"
+    },
+    "prerenderOnly": {
+      "render-style": "tag",
+      "splitByTag": false,
+      "prerender": "auto"
+    },
+    "prerenderAll": {
+      "render-style": "tag",
+      "splitByTag": "auto",
+      "prerender": true
+    }
+  },
+  "sites": {
+    "github": {
+      "read": {
+        "siteBytes": 192387086,
+        "pages": 153,
+        "pagesWithLess": 0
+      },
+      "tag": {
+        "siteBytes": 192386932,
+        "pages": 153,
+        "pagesWithLess": 0
+      },
+      "split": {
+        "siteBytes": 266089946,
+        "pages": 153,
+        "pagesWithLess": 0
+      },
+      "prerenderOnly": {
+        "siteBytes": 225609581,
+        "pages": 153,
+        "pagesWithLess": 13
+      },
+      "default": {
+        "siteBytes": 299312595,
+        "pages": 153,
+        "pagesWithLess": 13
+      },
+      "prerenderAll": {
+        "siteBytes": 323028215,
+        "pages": 153,
+        "pagesWithLess": 0
+      }
+    },
+    "stripe": {
+      "default": {
+        "siteBytes": 153099147,
+        "pages": 80,
+        "pagesWithLess": 79
+      }
+    }
+  },
+  "pages": [
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "read",
+      "contentMs": 5451,
+      "readyMs": 5451,
+      "readyRangeMs": [
+        5311,
+        5571
+      ],
+      "downloadBytes": 1040207
+    },
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "tag",
+      "contentMs": 2008,
+      "readyMs": 2008,
+      "readyRangeMs": [
+        1986,
+        2048
+      ],
+      "downloadBytes": 1034830
+    },
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "split",
+      "contentMs": 440,
+      "readyMs": 440,
+      "readyRangeMs": [
+        434,
+        449
+      ],
+      "downloadBytes": 348388
+    },
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "default",
+      "contentMs": 212,
+      "readyMs": 511,
+      "readyRangeMs": [
+        510,
+        512
+      ],
+      "downloadBytes": 389413
+    },
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "prerenderOnly",
+      "contentMs": 218,
+      "readyMs": 2082,
+      "readyRangeMs": [
+        2050,
+        2086
+      ],
+      "downloadBytes": 1076066
+    },
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "prerenderAll",
+      "contentMs": 212,
+      "readyMs": 512,
+      "readyRangeMs": [
+        507,
+        513
+      ],
+      "downloadBytes": 389413
+    },
+    {
+      "api": "github",
+      "tag": "repos-branch-protection",
+      "variant": "default",
+      "contentMs": 223,
+      "readyMs": 580,
+      "readyRangeMs": [
+        577,
+        584
+      ],
+      "downloadBytes": 408722
+    },
+    {
+      "api": "stripe",
+      "tag": "refunds",
+      "variant": "default",
+      "contentMs": 171,
+      "readyMs": 540,
+      "readyRangeMs": [
+        536,
+        549
+      ],
+      "downloadBytes": 475115
+    },
+    {
+      "api": "stripe",
+      "tag": "customers",
+      "variant": "default",
+      "contentMs": 197,
+      "readyMs": 806,
+      "readyRangeMs": [
+        777,
+        807
+      ],
+      "downloadBytes": 522602
+    },
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "component",
+      "contentMs": 1966,
+      "readyMs": 1966,
+      "readyRangeMs": [
+        1961,
+        1977
+      ],
+      "downloadBytes": 948524
+    },
+    {
+      "api": "github",
+      "tag": "repos-branch-protection",
+      "variant": "component",
+      "contentMs": 1989,
+      "readyMs": 1989,
+      "readyRangeMs": [
+        1985,
+        1995
+      ],
+      "downloadBytes": 948524
+    },
+    {
+      "api": "stripe",
+      "tag": "refunds",
+      "variant": "component",
+      "contentMs": 1668,
+      "readyMs": 1668,
+      "readyRangeMs": [
+        1644,
+        1679
+      ],
+      "downloadBytes": 950257
+    },
+    {
+      "api": "stripe",
+      "tag": "customers",
+      "variant": "component",
+      "contentMs": 1908,
+      "readyMs": 1908,
+      "readyRangeMs": [
+        1888,
+        1933
+      ],
+      "downloadBytes": 950257
+    }
+  ]
+}

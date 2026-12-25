@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- The plain component, for the comparison page and scripts/measure.mjs: ?api=github&tag=gists -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>RapiDoc component</title>
+    <style>
+      body { margin: 0; }
+    </style>
+    <script>
+      const query = new URLSearchParams(location.search);
+      const api = query.get("api") === "stripe" ? "stripe" : "github";
+      const run = query.get("run");
+      addEventListener("DOMContentLoaded", () => {
+        const element = document.createElement("rapi-doc");
+        const attributes = {
+          "spec-url": `../specs/${api}.yaml${run ? `?run=${encodeURIComponent(run)}` : ""}`,
+          "goto-path": `tag--${query.get("tag") || "gists"}`,
+          "render-style": "tag",
+          "schema-style": "table",
+          "show-header": "false",
+          "show-side-nav": "false",
+          "allow-try": "false",
+          "allow-authentication": "false",
+          "allow-server-selection": "false",
+          "update-route": "false",
+          "color-scheme": query.get("scheme") === "dark" ? "dark" : "light",
+        };
+        for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+        document.body.append(element);
+      });
+    </script>
+    <script type="module" src="../assets/rapidoc-min.js"></script>
+  </head>
+  <body></body>
+</html>

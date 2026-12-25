@@ -1,0 +1,14 @@
+{
+  "name": "large-apis",
+  "version": "0.1.0",
+  "description": "GitHub's and Stripe's APIs in a RapiDoc portal: how large specs are split and pre-rendered, with measurements",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../rapidoc/packages/rapidoc-cli/src/index.js dev",
+    "build": "node ../../rapidoc/packages/rapidoc-cli/src/index.js build",
+    "validate": "node ../../rapidoc/packages/rapidoc-cli/src/index.js validate",
+    "specs": "node scripts/prepare-specs.mjs",
+    "measure": "node scripts/measure.mjs"
+  }
+}
