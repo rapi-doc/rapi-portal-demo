@@ -1,0 +1,26 @@
+{
+  "name": "petstore-backend",
+  "version": "1.0.0",
+  "description": "The API behind the Petstore demo's Try button: data in memory, one private copy per sign-in",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test ../tests/*.test.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@rapidoc/mock": "^2.1.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "hono": "^5.0.5",
+    "jose": "^6.3.1",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@rapidoc/cli": "^2.1.0"
+  }
+}

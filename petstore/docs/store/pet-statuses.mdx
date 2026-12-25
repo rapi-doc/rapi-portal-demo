@@ -1,0 +1,24 @@
+---
+title: Pet statuses
+description: What each status means, and what changes it.
+---
+
+import { FileTree } from '@astrojs/starlight/components';
+
+| Status | Can be ordered | Changed by |
+| :--- | :--- | :--- |
+| `available` | Yes | Cancelling the order |
+| `pending` | No | Ordering the pet |
+| `sold` | No | The store, by hand |
+
+This page is MDX, so it can use components. This is where it is in the demo's source:
+
+<FileTree>
+- petstore
+  - docs
+    - store
+      - find-a-pet.markdoc
+      - order-a-pet.markdoc
+      - **pet-statuses.mdx**
+  - rapidoc.config.yaml
+</FileTree>

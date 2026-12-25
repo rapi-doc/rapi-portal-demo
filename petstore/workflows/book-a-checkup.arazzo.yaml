@@ -1,0 +1,75 @@
+arazzo: 1.0.1
+info:
+  title: Book a check-up
+  version: 1.0.0
+  description: Find your pet in the Clinic API and book it a slot in the Appointments API.
+sourceDescriptions:
+  - name: clinic
+    url: ../specs/clinic.yaml
+    type: openapi
+  - name: appointments
+    url: ../specs/appointments/v2.yaml
+    type: openapi
+workflows:
+  - workflowId: bookCheckup
+    summary: Book a check-up
+    description: >-
+      Books the vet's first free slot. With Dr. Rush, someone else takes it first, so the workflow goes back
+      for the next one.
+    inputs:
+      type: object
+      properties:
+        species:
+          type: string
+          enum: [dog, cat, bird]
+          default: dog
+        vetId:
+          type: string
+          description: vet-3 is Dr. Rush, who is in demand
+          default: vet-3
+    steps:
+      - stepId: findPatient
+        description: Your pet, as the clinic knows it.
+        operationId: $sourceDescriptions.clinic.listPatients
+        parameters:
+          - { name: species, in: query, value: $inputs.species }
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/0 != null
+        outputs:
+          patientId: $response.body#/0/id
+          name: $response.body#/0/name
+      - stepId: findSlot
+        description: The vet's free slots, soonest first.
+        operationId: $sourceDescriptions.appointments.listSlots
+        parameters:
+          - { name: vetId, in: path, value: $inputs.vetId }
+        successCriteria:
+          - condition: $statusCode == 200
+          - condition: $response.body#/0 != null
+        outputs:
+          slotId: $response.body#/0/id
+      - stepId: book
+        description: Takes the first one.
+        operationId: $sourceDescriptions.appointments.createBooking
+        requestBody:
+          contentType: application/json
+          payload:
+            patientId: $steps.findPatient.outputs.patientId
+            slotId: $steps.findSlot.outputs.slotId
+            reason: checkup
+        successCriteria:
+          - condition: $statusCode == 201
+        onFailure:
+          - name: slotTaken
+            type: goto
+            stepId: findSlot
+            criteria:
+              - condition: $statusCode == 409
+        outputs:
+          bookingId: $response.body#/id
+          start: $response.body#/start
+    outputs:
+      patient: $steps.findPatient.outputs.name
+      bookingId: $steps.book.outputs.bookingId
+      start: $steps.book.outputs.start

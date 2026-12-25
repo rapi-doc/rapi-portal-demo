@@ -1,0 +1,16 @@
+---
+title: Refund runbook
+description: Who may refund what, and how not to do it twice.
+---
+
+{% steps %}
+{% step title="Find the invoice" %}
+[List invoices](/apis/billing/invoices/) with `status=paid`.
+{% /step %}
+{% step title="Make a key" %}
+A new UUID for this refund. If the call times out, send it again **with the same key**, and the customer is refunded once.
+{% /step %}
+{% step title="Refund it" %}
+[Refund a payment](/apis/billing/payments/) with the reason. Only the store manager can.
+{% /step %}
+{% /steps %}

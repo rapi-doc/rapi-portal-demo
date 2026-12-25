@@ -1,0 +1,5 @@
+# The Petstore demo portal with sign-in (petstore.service)
+petstore.rapidocui.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8090
+}

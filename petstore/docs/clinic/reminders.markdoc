@@ -1,0 +1,25 @@
+---
+title: Reminders by webhook
+description: The clinic calls you the day before an appointment.
+---
+
+Reminders {% badge text="Documented only" variant="caution" /%}
+
+The day before an appointment, the clinic sends a `bookingReminder` webhook to your server. Its body is the booking:
+
+```json
+{
+  "id": "bk-1",
+  "patientId": 1,
+  "vetId": "vet-1",
+  "start": "2027-03-02T09:00:00Z",
+  "reason": "checkup",
+  "status": "booked"
+}
+```
+
+Answer `200` at once and do the work afterwards. The payload is described with the API's other [bookings operations](/apis/appointments/bookings/).
+
+{% callout type="note" title="This demo never sends it" %}
+A public demo that calls any address a visitor types could be used against other people's servers. The webhook is in the spec, so you can see how the portal shows one.
+{% /callout %}

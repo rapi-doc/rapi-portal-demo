@@ -1,0 +1,14 @@
+---
+title: Find a pet
+description: Search the store by status or by tag.
+---
+
+Pets have a status and tags. Most of the time you want the ones that are `available`:
+
+{% api-operation api="petstore" path="/pet/findByStatus" method="get" /%}
+
+To look for a character instead, search by tag. This store uses two: `calm` and `playful`.
+
+{% api-operation api="petstore" path="/pet/findByTags" method="get" collapsed=true /%}
+
+Found one? Keep its `id` and [order it](/docs/store/order-a-pet/).

@@ -1,0 +1,31 @@
+---
+title: Sign in as...
+description: Five test accounts, and what to try with each.
+---
+
+Every account has the password `PASSWORD_NOT_SET_YET`. The pets, people and invoices are made up, so there is nothing to break: each sign-in works on its own copy of the data.
+
+| Sign in as | Email | Reads | Calls |
+| :--- | :--- | :--- | :--- |
+| **Pet owner** | `owner@rapidocui.com` | Petstore, Appointments, Clinic | Books appointments, reads health records |
+| **Vet** | `vet@rapidocui.com` | The same, and the staff guides | Also writes health records |
+| **Shelter partner** | `partner@rapidocui.com` | Petstore, Shelters, partner guides | Lists pets, adds and changes pets in the store |
+| **Reviewer** | `review@rapidocui.com` | Everything | Nothing that needs a permission |
+| **Store manager** | `manager@rapidocui.com` | Everything | Everything |
+
+## Two things to try
+
+{% steps %}
+{% step title="Same button, different answer" %}
+Sign in as the **pet owner**, open [Add a vaccination](/apis/clinic/vaccinations/) and send it. You get `403`. Sign out, sign in as the **vet**, and send it again: `201`.
+{% /step %}
+{% step title="Reads everything, calls nothing" %}
+Sign in as the **reviewer**. Every page opens, and [List invoices](/apis/billing/invoices/) still answers `403`.
+{% /step %}
+{% /steps %}
+
+Reading the docs and calling the API are two separate permissions. [How access works](/docs/behind/how-access-works/) follows one request through both.
+
+{% callout type="tip" title="Start again" %}
+[Reset my data](/apis/petstore/demo/) throws away your copy. The next call starts from fresh data.
+{% /callout %}

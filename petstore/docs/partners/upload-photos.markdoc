@@ -1,0 +1,34 @@
+---
+title: Upload photos
+description: Send several images in one multipart request.
+---
+
+Send PNG or JPEG images as `photos`, up to 1 MB together.
+
+{% tabs %}
+{% tab label="curl" %}
+```sh
+curl https://mockdemo.rapidocui.com/shelters/listings/li-1/photos \
+  -H "Authorization: Bearer $TOKEN" \
+  -F photos=@front.jpg \
+  -F photos=@side.jpg
+```
+{% /tab %}
+{% tab label="JavaScript" %}
+```js
+const form = new FormData();
+for (const file of input.files) form.append("photos", file);
+await fetch("https://mockdemo.rapidocui.com/shelters/listings/li-1/photos", {
+  method: "POST",
+  headers: { Authorization: `Bearer ${token}` },
+  body: form,
+});
+```
+{% /tab %}
+{% /tabs %}
+
+{% api-operation api="shelters" path="/listings/{listingId}/photos" method="post" collapsed=true /%}
+
+{% callout type="note" title="Nothing is kept" %}
+This demo checks that they are images, counts the bytes and throws them away.
+{% /callout %}

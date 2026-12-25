@@ -1,0 +1,38 @@
+name: Test Petstore
+
+# The backend against its specs, the three workflows against the backend, and the built portal's access rules
+
+on:
+  pull_request:
+    paths:
+      - 'petstore/**'
+      - 'deploy/**'
+      - '.github/workflows/petstore.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'petstore/**'
+      - 'deploy/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            deploy/package-lock.json
+            petstore/backend/package-lock.json
+      - run: npm ci --prefix deploy
+      - run: npm ci --prefix petstore/backend
+      - run: deploy/node_modules/.bin/rapidoc validate petstore
+      - run: deploy/node_modules/.bin/rapidoc lint petstore
+      - run: npm test --prefix petstore

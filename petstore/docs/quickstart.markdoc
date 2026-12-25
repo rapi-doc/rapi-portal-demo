@@ -1,0 +1,44 @@
+---
+title: Quickstart
+description: Your first call, your first order, and what signing in adds.
+---
+
+{% steps %}
+{% step title="Ask which pets are available" %}
+It needs no sign-in and no key.
+
+{% tabs %}
+{% tab label="curl" %}
+```sh
+curl "https://mockdemo.rapidocui.com/petstore/pet/findByStatus?status=available"
+```
+{% /tab %}
+{% tab label="JavaScript" %}
+```js
+const res = await fetch("https://mockdemo.rapidocui.com/petstore/pet/findByStatus?status=available");
+const pets = await res.json();
+```
+{% /tab %}
+{% tab label="Python" %}
+```python
+import requests
+
+pets = requests.get(
+    "https://mockdemo.rapidocui.com/petstore/pet/findByStatus",
+    params={"status": "available"},
+).json()
+```
+{% /tab %}
+{% /tabs %}
+{% /step %}
+{% step title="Order one" %}
+[Order a pet](/docs/store/order-a-pet/) does it in the page. The pet becomes `pending`, and a second order for it gets `409`.
+{% /step %}
+{% step title="Sign in" %}
+[Pick a test account](/docs/sign-in-as/). The clinic opens, **Try** sends your token, and you get a copy of the data to yourself.
+{% /step %}
+{% /steps %}
+
+{% callout type="info" title="Whose data is it?" %}
+Signed in, your copy is yours alone, and it is deleted after an hour without use. Without sign-in, everyone shares one store, which starts over every hour.
+{% /callout %}

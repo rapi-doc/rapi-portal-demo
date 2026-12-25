@@ -1,0 +1,16 @@
+{
+  "name": "petstore",
+  "version": "1.0.0",
+  "description": "A pet store with a clinic: a RapiDoc portal with sign-in, roles, workflows and a live API",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../rapidoc/packages/rapidoc-cli/src/index.js dev",
+    "build": "node ../../rapidoc/packages/rapidoc-cli/src/index.js build",
+    "serve": "node --env-file-if-exists=.env ../../rapidoc/packages/rapidoc-cli/src/index.js serve dist --port 8090",
+    "backend": "node --env-file-if-exists=.env backend/server.js",
+    "validate": "node ../../rapidoc/packages/rapidoc-cli/src/index.js validate",
+    "lint": "node ../../rapidoc/packages/rapidoc-cli/src/index.js lint",
+    "test": "node --test tests/*.test.js"
+  }
+}

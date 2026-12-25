@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=../../rapidoc/packages/rapidoc-portal/schema.json
+# Petstore: what a full developer portal looks like, with sign-in, roles, workflows and a live API behind Try.
+# docs/behind/how-it-is-set-up.md explains each setting and quotes this file; tests/portal.test.js keeps the two alike.
+site:
+  title: Petstore Developers
+  description: Buy a pet, book its check-up and keep its health records. A demo of RapiDoc Portal, with sign-in, roles and a live API.
+  url: https://petstore.rapidocui.com
+  logo:
+    src: /logo.svg
+    text: Petstore
+  favicon: /logo.svg
+  banner:
+    message: A demo of RapiDoc Portal. Sign in as a pet owner, a vet or a store manager and see what changes.
+    href: /docs/sign-in-as
+    background: "#22a06b"
+    color: "#000000"
+theme:
+  primary: "#22a06b"
+  mode: auto
+header:
+  links:
+    - label: Guides
+      items:
+        - { label: Order a pet, href: /docs/store/order-a-pet, icon: package, description: Three calls and no sign-in }
+        - { label: Book a check-up, href: /docs/clinic/book-a-checkup, icon: calendar, description: Two APIs and a slot someone else wants }
+        - { label: List a pet for adoption, href: /docs/partners/list-a-pet, icon: house, description: For partner shelters }
+navigation:
+  - label: Documentation
+    icon: book
+    items:
+      - label: Start here
+        items: [quickstart, sign-in-as, errors]
+      - label: Store
+        items: [store/find-a-pet, store/order-a-pet, store/pet-statuses]
+      - label: Clinic
+        items: [clinic/book-a-checkup, clinic/reminders, clinic/waiting-room]
+      - label: Staff
+        items: [staff/vaccination-schedule, staff/refund-runbook, staff/adopt-and-vaccinate]
+      - label: Partners
+        items: [partners/list-a-pet, partners/upload-photos]
+  - label: Petstore API
+    icon: code
+    api: petstore
+  - label: API Catalog
+    icon: squares-four
+    catalog: true
+  - label: Behind this demo
+    icon: wrench
+    items: [behind/why-this-demo, behind/how-it-is-set-up, behind/how-access-works, behind/feature-tour, behind/run-it-yourself]
+workflows:
+  - file: ./workflows/order-a-pet.arazzo.yaml
+  - file: ./workflows/book-a-checkup.arazzo.yaml
+  - file: ./workflows/adopt-and-vaccinate.arazzo.yaml
+apis:
+  - id: petstore
+    spec: ./specs/petstore.yaml
+    category: Open to everyone
+  - id: appointments
+    title: Appointments API
+    category: Clinic
+    versions:
+      - spec: ./specs/appointments/v2.yaml
+        version: v2
+        label: v2 (current)
+      - spec: ./specs/appointments/v1.yaml
+        version: v1
+        label: v1 (deprecated)
+  - id: clinic
+    spec: ./specs/clinic.yaml
+    category: Clinic
+  - id: shelters
+    spec: ./specs/shelters.yaml
+    category: Partners
+  - id: billing
+    spec: ./specs/billing.yaml
+    category: Back office
+docs:
+  editUrl: https://github.com/rapi-doc/rapi-portal-demo/edit/main/petstore/docs/
+rapidoc:
+  schema-style: tree
+
+# Who you are: the client ID and the secrets are environment variables of `rapidoc serve` (.env.example)
+auth:
+  issuer: https://rapidocui.us.auth0.com/
+  claims:
+    groups: https://rapidoc/roles
+  logout: idp
+  audience: https://api.rapidocui.com
+  tryIt: true
+
+# What you may read. What you may call is the API's own decision (docs/behind/how-access-works.md).
+access:
+  default: public
+  rules: # the first match wins
+    - path: /apis/appointments/**
+      allow: { groups: [pet-owner, vet, reviewer, store-manager] }
+    - path: /apis/clinic/**
+      allow: { groups: [pet-owner, vet, reviewer, store-manager] }
+    - path: /docs/clinic/**
+      allow: { groups: [pet-owner, vet, reviewer, store-manager] }
+    - path: /apis/shelters/**
+      allow: { groups: [shelter-partner, reviewer, store-manager] }
+    - path: /docs/partners/**
+      allow: { groups: [shelter-partner, reviewer, store-manager] }
+    - path: /apis/billing/**
+      allow: { groups: [reviewer, store-manager] }
+    - path: /docs/staff/adopt-and-vaccinate # uses the Shelters API, which vets can't read
+      allow: { groups: [reviewer, store-manager] }
+    - path: /docs/staff/**
+      allow: { groups: [vet, reviewer, store-manager] }
+footer:
+  columns:
+    - title: This demo
+      links:
+        - { label: Why it exists, href: /docs/behind/why-this-demo }
+        - { label: How access works, href: /docs/behind/how-access-works }
+        - { label: Source, href: "https://github.com/rapi-doc/rapi-portal-demo/tree/main/petstore" }
+    - title: RapiDoc
+      links:
+        - { label: RapiDoc Portal, href: "https://portal.rapidocui.com/" }
+        - { label: Large APIs demo, href: "https://demo.rapidocui.com/large-apis/" }
+        - { label: Server sponsored by Simafri, href: "https://www.simafri.com/en/managed-vps/" }
+  social:
+    - { icon: github, href: "https://github.com/rapi-doc/RapiDoc" }
+  copyright: Petstore is a fictional company. Its pets are fine.
+lint:
+  rules:
+    media-example: off # the schemas' properties have examples; Billing has none on purpose
+    no-server-example-com: off # the second server is this computer
