@@ -1,0 +1,23 @@
+---
+// The plain component against this portal, from data/measurements.json
+import { conditions, page } from '../data/figures.js';
+
+const rows = [
+  { name: 'GitHub, Gists', api: 'github', tag: 'gists' },
+  { name: 'GitHub, Branch protection', api: 'github', tag: 'repos-branch-protection' },
+  { name: 'Stripe, Refunds', api: 'stripe', tag: 'refunds' },
+  { name: 'Stripe, Customers', api: 'stripe', tag: 'customers' },
+].map((row) => ({ ...row, component: page(row.api, row.tag, 'component'), portal: page(row.api, row.tag, 'default') }));
+---
+
+<table>
+  <thead>
+    <tr><th>API and tag</th><th>Component: content shows</th><th>Portal: content shows</th><th>Component: ready to use</th><th>Portal: ready to use</th></tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr><td>{row.name}</td><td>{row.component.content}</td><td><strong>{row.portal.content}</strong></td><td>{row.component.ready}</td><td>{row.portal.ready}</td></tr>
+    ))}
+  </tbody>
+</table>
+<p><small>{conditions}</small></p>

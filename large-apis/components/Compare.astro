@@ -1,0 +1,168 @@
+---
+// The same tag twice: in the plain component and in this portal, one after the other so that they do not
+// compete for the browser. The timing is public/compare/ready.js, which scripts/measure.mjs uses too.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cases = [
+  { api: 'github', tag: 'gists', label: 'GitHub: Gists' },
+  { api: 'github', tag: 'repos-branch-protection', label: 'GitHub: Branch protection' },
+  { api: 'stripe', tag: 'refunds', label: 'Stripe: Refunds' },
+  { api: 'stripe', tag: 'customers', label: 'Stripe: Customers' },
+];
+const sides = [
+  { id: 'component', title: 'The component', text: 'Loads the whole spec, then draws one tag.' },
+  { id: 'portal', title: 'This portal', text: 'The tag is in the page already.' },
+];
+---
+
+  <div class="compare not-content" data-base={base}>
+
+    <form class="compare-controls">
+      <label>
+        API and tag
+        <select name="case">
+          {cases.map((c) => <option value={`${c.api}/${c.tag}`}>{c.label}</option>)}
+        </select>
+      </label>
+      <label class="compare-check">
+        <input type="checkbox" name="nojs" />
+        Turn JavaScript off in both
+      </label>
+      <button type="submit">Load both</button>
+    </form>
+
+    <p class="compare-result" role="status" aria-live="polite"></p>
+
+    <div class="compare-sides">
+      {sides.map((side) => (
+        <section data-side={side.id} aria-labelledby={`${side.id}-title`}>
+          <h2 id={`${side.id}-title`}>{side.title}</h2>
+          <p>{side.text}</p>
+          <dl>
+            <div><dt>Content shows</dt><dd data-time="content">–</dd></div>
+            <div><dt>Ready to use</dt><dd data-time="ready">–</dd></div>
+          </dl>
+          <div class="compare-frame"></div>
+        </section>
+      ))}
+    </div>
+
+  </div>
+
+<script is:inline src={`${base}/compare/ready.js`}></script>
+<script is:inline>
+  {
+    const root = document.querySelector('.compare');
+    const { base } = root.dataset;
+    const form = root.querySelector('form');
+    const button = form.querySelector('button');
+    const result = root.querySelector('.compare-result');
+    const TIMEOUT = 60_000;
+    const NO_SCRIPT_WAIT = 5_000;
+    const seconds = (ms) => `${(ms / 1000).toFixed(2)} s`;
+
+    // The files both sides use, once, so that the first side does not load them for the second
+    let shared;
+    const loadShared = () => (shared ??= Promise.all(
+      ['rapidoc-min.js', 'rapidoc-prerender.css'].map((file) => fetch(`${base}/assets/${file}`).then((r) => r.blob())),
+    ));
+
+    const load = (id, api, tag, noJs) => new Promise((done) => {
+      const side = root.querySelector(`[data-side="${id}"]`);
+      const cell = (name) => side.querySelector(`[data-time="${name}"]`);
+      const run = Date.now();
+      const scheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const url = id === 'portal'
+        ? `${base}/apis/${api}/${tag}/?run=${run}`
+        : `${base}/compare/component.html?api=${api}&tag=${tag}&scheme=${scheme}&run=${run}`;
+      const frame = document.createElement('iframe');
+      frame.title = `${side.querySelector('h2').textContent}, ${tag}`;
+      // Without allow-scripts the browser runs no script in the frame; this page can still look at it
+      if (noJs) frame.setAttribute('sandbox', 'allow-same-origin');
+      side.querySelector('.compare-frame').replaceChildren(frame);
+      let over = false;
+      const end = (times) => {
+        if (over) return;
+        over = true;
+        clearTimeout(timer);
+        if (times.content === null) cell('content').textContent = noJs ? 'Never: empty page' : 'Not in a minute';
+        if (times.ready === null) cell('ready').textContent = noJs ? 'Needs JavaScript' : 'Not in a minute';
+        done(times);
+      };
+      let times = { content: null, ready: null };
+      const timer = setTimeout(() => end(times), noJs ? NO_SCRIPT_WAIT : TIMEOUT);
+      frame.src = url;
+      const start = () => {
+        if (over) return;
+        // The new frame has an empty document until the page arrives
+        const page = frame.contentWindow;
+        if (!page?.location.search.includes(`run=${run}`)) return requestAnimationFrame(start);
+        times = watchApiPage(page, {
+          isCurrent: () => !over,
+          onChange: (now) => {
+            cell('content').textContent = seconds(now.content);
+            if (now.ready !== null) cell('ready').textContent = seconds(now.ready);
+            if (now.ready !== null || noJs) end(now);
+          },
+        });
+      };
+      start();
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const [api, tag] = form.elements.case.value.split('/');
+      const noJs = form.elements.nojs.checked;
+      button.disabled = true;
+      root.querySelectorAll('[data-time]').forEach((cell) => { cell.textContent = '–'; });
+      root.querySelectorAll('.compare-frame').forEach((frame) => frame.replaceChildren());
+      try {
+        result.textContent = 'Getting ready…';
+        await loadShared();
+        result.textContent = 'Loading the component…';
+        const component = await load('component', api, tag, noJs);
+        result.textContent = 'Loading the portal page…';
+        const portal = await load('portal', api, tag, noJs);
+        if (noJs) {
+          result.textContent = portal.content !== null && component.content === null
+            ? 'Without JavaScript the component is an empty page, and the portal page can still be read. Search engines and AI tools often see pages this way.'
+            : 'Done.';
+        } else if (portal.content !== null && component.content !== null) {
+          const times = component.content / portal.content;
+          result.textContent = times >= 1.1
+            ? `The portal page showed its content ${times.toFixed(1)} times sooner.`
+            : 'No real difference this time.';
+        } else {
+          result.textContent = 'A page did not finish within a minute.';
+        }
+      } catch (error) {
+        result.textContent = `This did not work: ${error.message}`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .compare h2 { font-size: 1.25rem; margin: 0; }
+  .compare-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; }
+  .compare-controls label { display: grid; gap: 0.35rem; font-size: 0.875rem; }
+  .compare-controls .compare-check { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; }
+  .compare-controls select {
+    height: 2.5rem; padding: 0 0.75rem; font: inherit; color: var(--portal-fg);
+    background: var(--portal-bg); border: 1px solid var(--portal-border); border-radius: var(--portal-radius);
+  }
+  .compare-controls button {
+    height: 2.5rem; padding: 0 1.25rem; font: inherit; font-weight: 600; cursor: pointer; border: 0;
+    color: var(--portal-on-primary); background: var(--portal-primary); border-radius: var(--portal-radius);
+  }
+  .compare-controls button:disabled { opacity: 0.6; cursor: progress; }
+  .compare-result { min-height: 1.6em; margin: 1.25rem 0; font-weight: 600; }
+  .compare-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+  .compare-sides section > p { margin: 0.25rem 0 0.75rem; color: var(--portal-muted); }
+  .compare-sides dl { display: flex; gap: 2rem; margin: 0 0 0.75rem; }
+  .compare-sides dt { font-size: 0.8125rem; color: var(--portal-muted); }
+  .compare-sides dd { margin: 0; font-size: 1.375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .compare-frame { height: 34rem; border: 1px solid var(--portal-border); border-radius: var(--portal-radius); overflow: hidden; }
+  .compare-frame :global(iframe) { width: 100%; height: 100%; border: 0; }
+</style>

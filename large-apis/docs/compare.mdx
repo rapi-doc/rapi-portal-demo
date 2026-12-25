@@ -1,0 +1,20 @@
+---
+title: See the difference
+description: The same part of a huge API in the plain RapiDoc component and in a pre-rendered portal, timed in your browser.
+template: splash
+---
+
+import Compare from '../components/Compare.astro';
+
+The same part of a huge API, loaded twice in your browser: first with the plain RapiDoc component, then as a page of this portal. Same spec, same RapiDoc version.
+
+<Compare />
+
+## How this is timed
+
+- **One after the other.** Loaded together, they would slow each other down.
+- **Fresh every time.** Each run downloads the spec or the page again. RapiDoc's script and styles are loaded before the first run, for both.
+- **Content shows** when the first operation is visible.
+- **Ready to use** is when RapiDoc has read the spec, so its tabs, menus and search work.
+
+Your numbers depend on your device and connection. Ours, measured the same way, are in [How we made it fast](/docs/how-we-made-it-fast).

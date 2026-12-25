@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .rapidoc-temp/
+.measure-temp/
 *.log
 
 # Local secrets for `npm run serve` (copy .env.example to .env)
