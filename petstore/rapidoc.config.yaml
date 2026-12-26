@@ -45,7 +45,7 @@ navigation:
   - label: API Catalog
     icon: squares-four
     catalog: true
-  - label: Behind this demo
+  - label: How we built it
     icon: wrench
     items: [behind/why-this-demo, behind/how-it-is-set-up, behind/how-access-works, behind/feature-tour, behind/run-it-yourself]
 workflows:
@@ -88,6 +88,7 @@ auth:
   logout: idp
   audience: https://api.rapidocui.com
   tryIt: true
+  picture: false # initials in the header, not the picture Auth0 sends
 
 # What you may read. What you may call is the API's own decision (docs/behind/how-access-works.md).
 access:
@@ -111,18 +112,12 @@ access:
       allow: { groups: [vet, reviewer, store-manager] }
 footer:
   columns:
-    - title: This demo
-      links:
-        - { label: Why it exists, href: /docs/behind/why-this-demo }
-        - { label: How access works, href: /docs/behind/how-access-works }
-        - { label: Source, href: "https://github.com/rapi-doc/rapi-portal-demo/tree/main/petstore" }
-    - title: RapiDoc
-      links:
+    - links:
         - { label: RapiDoc Portal, href: "https://portal.rapidocui.com/" }
         - { label: Large APIs demo, href: "https://demo.rapidocui.com/large-apis/" }
-        - { label: Server sponsored by Simafri, href: "https://www.simafri.com/en/managed-vps/" }
+        - { label: Sponsored by, href: "https://www.simafri.com/en/managed-vps/" }
   social:
-    - { icon: github, href: "https://github.com/rapi-doc/RapiDoc" }
+    - { icon: github, href: "https://github.com/rapi-doc/rapi-portal-demo/tree/main/petstore" }
   copyright: Petstore is a fictional company. Its pets are fine.
 lint:
   rules:
