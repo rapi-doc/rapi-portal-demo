@@ -1,0 +1,407 @@
+/* The landing page. Each demo's panel wears that portal's own colors. */
+:root {
+  color-scheme: light dark;
+  --bg: #fffdfa;
+  --fg: #241a14;
+  --muted: #63564c;
+  --line: #e9dfd4;
+  --link: #9a4a12;
+  --code: #f6efe6;
+}
+.petstore {
+  --panel: #ecdfc8;
+  --panel-fg: #2b2019;
+  --panel-muted: #54453a;
+  --panel-line: #b9a98d;
+  --button: #4e5f4a;
+  --button-fg: #fbf3e4;
+  --grass: #93a67f;
+  --grass-image: url("grass-light.svg");
+}
+.large {
+  --panel: #e6e9f1;
+  --panel-fg: #1b2030;
+  --panel-muted: #474e60;
+  --panel-line: #aeb5c5;
+  --button: #a8602f;
+  --button-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110f;
+    --fg: #f6efe6;
+    --muted: #b8aa9c;
+    --line: #342b25;
+    --link: #f5a65b;
+    --code: #241e1a;
+  }
+  .petstore {
+    --panel: #3a2d23;
+    --panel-fg: #f3e8d8;
+    --panel-muted: #d0c0aa;
+    --panel-line: #6b5846;
+    --button: #8fa083;
+    --button-fg: #1b2016;
+    --grass: #3a4934;
+    --grass-image: url("grass-dark.svg");
+  }
+  .large {
+    --panel: #2b303d;
+    --panel-fg: #f1f3f8;
+    --panel-muted: #bcc3d1;
+    --panel-line: #515a6c;
+    --button: #f9a826;
+    --button-fg: #1f1503;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    1.0625rem/1.6 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--button, var(--link));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+h1,
+h2 {
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+.wrap {
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
+}
+.logo img {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+.top nav {
+  display: flex;
+  gap: 24px;
+  font-size: 0.9375rem;
+}
+.top nav a,
+footer a {
+  text-decoration: none;
+}
+.top nav a:hover,
+footer a:hover {
+  text-decoration: underline;
+}
+
+.intro {
+  padding: clamp(36px, 5vw, 64px) 0 clamp(32px, 4vw, 48px);
+}
+h1 {
+  font-size: clamp(2.375rem, 6vw, 4.25rem);
+  font-weight: 750;
+}
+.intro p {
+  margin-top: 20px;
+  max-width: 58ch;
+  font-size: 1.1875rem;
+  color: var(--muted);
+}
+
+.demo {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  border-radius: 28px;
+  background: var(--panel);
+  color: var(--panel-fg);
+  margin-bottom: 28px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--panel-line) 55%, transparent);
+}
+.demo .text {
+  padding: 56px 0 56px 56px;
+}
+.demo h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+}
+.demo .lead {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin: 10px 0 18px;
+  color: var(--panel-fg);
+}
+.demo .text > p {
+  color: var(--panel-muted);
+}
+.demo .text > .lead {
+  color: var(--panel-fg);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 32px;
+}
+.btn {
+  padding: 11px 20px;
+  border: 1px solid var(--button);
+  border-radius: 10px;
+  background: var(--button);
+  color: var(--button-fg);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.btn.quiet {
+  background: none;
+  border-color: var(--panel-line);
+  color: var(--panel-fg);
+}
+.btn:hover {
+  filter: brightness(1.08);
+}
+.btn.quiet:hover {
+  border-color: currentColor;
+}
+.demo h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.try {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.try a {
+  display: inline-block;
+  padding: 3px 0;
+  text-decoration-color: var(--panel-line);
+}
+.try a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Two screenshots, running off the panel's right edge */
+.shots {
+  position: relative;
+  display: block;
+  min-height: 520px;
+}
+.shot {
+  position: absolute;
+  width: 760px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.12),
+    0 18px 40px -12px rgb(0 0 0 / 0.35);
+  transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.back {
+  top: 40px;
+  left: 132px;
+}
+.front {
+  top: 262px;
+  left: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo:has(.shots:hover, .btn:not(.quiet):hover) .front {
+    translate: 0 -10px;
+  }
+  .demo:has(.shots:hover, .btn:not(.quiet):hover) .back {
+    translate: 0 6px;
+  }
+}
+
+/* Petstore's footer grass grows along the bottom of its panel */
+.petstore .text {
+  padding-bottom: 128px;
+}
+.petstore::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 100px;
+  background:
+    var(--grass-image) 62% 0 / 1600px 84px repeat-x,
+    linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 17px no-repeat;
+  pointer-events: none;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 72px 56px 88px;
+}
+.start img {
+  width: 190px;
+  height: auto;
+}
+.start h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+.start p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.start a {
+  color: var(--link);
+}
+.command {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin: 20px 0 8px;
+  padding: 6px 6px 6px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--code);
+}
+code {
+  padding: 7px 12px 7px 0;
+  font:
+    1rem/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+button {
+  min-width: 76px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+@media (max-width: 960px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .demo .text,
+  .petstore .text {
+    padding: 40px 40px 36px;
+  }
+  .shots {
+    min-height: 0;
+    height: 480px;
+    margin-left: 40px;
+  }
+  .shot {
+    width: 600px;
+  }
+  .back {
+    top: 8px;
+    left: 110px;
+  }
+  .front {
+    top: 180px;
+  }
+}
+@media (max-width: 600px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .top nav {
+    gap: 16px;
+  }
+  .logo img {
+    height: 24px;
+  }
+  .demo {
+    border-radius: 20px;
+  }
+  .demo .text,
+  .petstore .text {
+    padding: 28px 24px;
+  }
+  .shots {
+    height: 350px;
+    margin-left: 24px;
+  }
+  .shot {
+    width: 420px;
+  }
+  .back {
+    left: 60px;
+  }
+  .front {
+    top: 124px;
+  }
+  .petstore::after {
+    height: 58px;
+    background-size:
+      915px 48px,
+      100% 11px;
+  }
+  .start {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 40px 0 56px;
+  }
+  .start img {
+    width: 130px;
+  }
+  code {
+    font-size: 0.875rem;
+  }
+}
