@@ -3,15 +3,15 @@ title: Sign in as...
 description: Five test accounts, and what to try with each.
 ---
 
-Every account has the password `PASSWORD_NOT_SET_YET`. The pets, people and invoices are made up, so there is nothing to break: each sign-in works on its own copy of the data.
+Pick an account and sign in with its email and password. The pets, people and invoices are made up, so there is nothing to break: each sign-in works on its own copy of the data.
 
-| Sign in as | Email | Reads | Calls |
-| :--- | :--- | :--- | :--- |
-| **Pet owner** | `owner@rapidocui.com` | Petstore, Appointments, Clinic | Books appointments, reads health records |
-| **Vet** | `vet@rapidocui.com` | The same, and the staff guides | Also writes health records |
-| **Shelter partner** | `partner@rapidocui.com` | Petstore, Shelters, partner guides | Lists pets, adds and changes pets in the store |
-| **Reviewer** | `review@rapidocui.com` | Everything | Nothing that needs a permission |
-| **Store manager** | `manager@rapidocui.com` | Everything | Everything |
+| Sign in as | Email | Password | Reads | Calls |
+| :--- | :--- | :--- | :--- | :--- |
+| **Pet owner** | `owner@rapidocui.com` | `owner` | Petstore, Appointments, Clinic | Books appointments, reads health records |
+| **Vet** | `vet@rapidocui.com` | `vet` | The same, and the staff guides | Also writes health records |
+| **Shelter partner** | `partner@rapidocui.com` | `partner` | Petstore, Shelters, partner guides | Lists pets, adds and changes pets in the store |
+| **Reviewer** | `review@rapidocui.com` | `review` | Everything | Nothing that needs a permission |
+| **Store manager** | `manager@rapidocui.com` | `manager` | Everything | Everything |
 
 ## Two things to try
 

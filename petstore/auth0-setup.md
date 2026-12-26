@@ -49,7 +49,7 @@ The `http://localhost:8090` addresses of the earlier demo work for this one too.
 
 ## 4. Test accounts
 
-**User Management → Users.** One role each. Their password is published on the portal's sign-in page, so use one that is used nowhere else.
+**User Management → Users.** One role each. The password is the part of the email before the `@` (`owner`, `vet`, ...). The passwords are published on the portal's sign-in page, so use them nowhere else.
 
 | Account | Role | |
 | :--- | :--- | :--- |
@@ -59,8 +59,8 @@ The `http://localhost:8090` addresses of the earlier demo work for this one too.
 | `review@rapidocui.com` | `reviewer` | exists |
 | `manager@rapidocui.com` | `store-manager` | exists; replace its old role |
 
-- [ ] Five accounts, one role each, all with the same new password.
-- [ ] That password in `docs/sign-in-as.markdoc`, in place of `PASSWORD_NOT_SET_YET`. Deploying stops until it is there.
+- [ ] Five accounts, one role each, with those passwords.
+- [ ] The same passwords in the table of `docs/sign-in-as.markdoc`.
 - [ ] Visitors can't change it for the others: **Authentication → Database → Username-Password-Authentication → Disable Sign Ups** is on, and `owner@`, `vet@`, `partner@`, `review@` and `manager@` are mailboxes only you can read, because the sign-in page's **Forgot password** sends its link there.
 
 ## 5. Check it
