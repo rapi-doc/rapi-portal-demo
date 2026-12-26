@@ -12,11 +12,12 @@ site:
   banner:
     message: A demo of RapiDoc Portal. Sign in as a pet owner, a vet or a store manager and see what changes.
     href: /docs/sign-in-as
-    background: "#22a06b"
-    color: "#000000"
+    background: "#4e5f4a"
+    color: "#fbf3e4"
 theme:
-  primary: "#22a06b"
+  primary: "#8fa083"
   mode: auto
+  css: ./theme.css
 header:
   links:
     - label: Guides
