@@ -9,7 +9,7 @@ A portal connects three things you mostly have already:
 | :--- | :--- | :--- |
 | **Data** | A small API of our own, and RapiMock for the Billing API | Your APIs, or RapiMock until they exist |
 | **Users and roles** | Auth0 | Your own identity provider |
-| **Portal** | One config file and a stylesheet | The same |
+| **Portal** | Markdown, OpenAPI specs, one config file and a stylesheet | The same |
 
 ## Where the data comes from
 
@@ -18,7 +18,7 @@ A portal connects three things you mostly have already:
 - **Signed in**, you get your own copy of the data. It is deleted after an hour without use, or at once with [Reset my data](/apis/petstore/demo/).
 - **Not signed in**, everyone shares one copy, where only orders can change. It starts over every hour.
 
-**RapiMock: the Billing API has no code.** [RapiMock](https://mock.rapidocui.com) reads its OpenAPI spec, makes up the invoices and still checks who may call it. Do the same with an API you haven't built yet: publish its docs with a **Try** that works, and get feedback before you write the code.
+**RapiMock: the Billing API has no code.** [RapiMock](https://mock.rapidocui.com) reads its OpenAPI spec, makes up the invoices and still checks who may call it. Do the same with an API you haven't built yet: publish its docs with a **Try** that works, and get feedback before you write the code. Run `rapidoc mock` and list it as a server in the spec: [Mock server](https://portal.rapidocui.com/docs/tools/mock-server/) shows how.
 
 **See it:** [find a pet](/docs/store/find-a-pet/) without an account. For the Billing API, [sign in](/docs/sign-in-as/) as the store manager and [list the invoices](/apis/billing/invoices/).
 
@@ -54,6 +54,60 @@ access:
 
 **See it:** the [Petstore API](/apis/petstore/) opens without an account. The others show a lock, so readers know there is more.
 
+### Theming
+
+We changed:
+
+- **Colors:** forest green on cream for the light theme, sage on brown for the dark theme
+- **Logo:** one for each theme, and a tinted pair for the footer
+- **Footer:** its own greens, a strip of grass on top and one line of [links](https://portal.rapidocui.com/docs/configuration/footer/)
+- **Home page:** a single screen with our own picture, from [one Markdown file](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/docs/index.markdoc) ([how to write one](https://portal.rapidocui.com/docs/writing/markdown/))
+
+Images go in the `public/` folder. The **logo** is set in the config under `site`, one file for each theme:
+
+```yaml title="rapidoc.config.yaml"
+  logo:
+    src: { light: /logo-light.svg, dark: /logo-dark.svg }
+```
+
+So are the **accent color** and the stylesheet:
+
+```yaml title="rapidoc.config.yaml"
+theme:
+  primary: "#8fa083"
+  mode: auto
+  css: ./theme.css
+```
+
+The stylesheet does the rest. The **footer's colors** are three variables, here for the light theme:
+
+```css title="theme.css"
+  --portal-footer-bg: #93a67f;
+  --portal-footer-fg: #1f2a19;
+  --portal-footer-border: #7d916a;
+```
+
+The **grass** is an image that repeats along the top of the footer:
+
+```css title="theme.css"
+[data-portal-region="footer"] {
+  position: relative;
+  margin-top: 5.25rem;
+  border-top: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(100% - 1px);
+    height: 84px;
+    background: url("/grass-light.svg") 45% 100% / 1600px 84px repeat-x;
+    pointer-events: none;
+  }
+}
+```
+
+**See it:** switch between light and dark at the top of the page, then read [`theme.css`](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/theme.css).
+
 ### Call your APIs from the portal, without copying a token
 
 You sign in to the portal once, and **Try** and **Run workflow** send that sign-in's token:
@@ -63,7 +117,7 @@ You sign in to the portal once, and **Try** and **Run workflow** send that sign-
   tryIt: true
 ```
 
-Both go under `auth`. `audience` tells Auth0 which API the token is for. Without it, Auth0 returns a token our API can't check.
+Both go under `auth`. `audience` tells Auth0 which API the token is for. Without it, Auth0 returns a token our API can't check. Other providers do this [in their own way](https://portal.rapidocui.com/docs/access/providers/#audience-for-try).
 
 **See it:** [sign in](/docs/sign-in-as/) and open any API. The authentication panel says whose sign-in it uses.
 
@@ -83,9 +137,15 @@ Version 1 still has users, so its docs stay. They are one click away, and marked
 
 The first one is the default. **See it:** the version menu of the [Appointments API](/apis/appointments/).
 
-### Workflows that run in the portal
+### Animate and run workflows from the portal
 
-Reference pages explain one call. Booking takes three, in two APIs. We describe such a task once, as an Arazzo file:
+An API reference lists every call, but not which ones you need for a task, or in what order. To book a check-up, you need three calls, listed in two different API references:
+
+1. Find your pet, in the Clinic API
+2. Find a free slot, in the Appointments API
+3. Book it, also in the Appointments API, with the pet and the slot from the first two calls
+
+A **workflow file** writes that down: the calls, their order, and what each one passes to the next. It uses Arazzo, the standard format for API workflows:
 
 ```yaml title="rapidoc.config.yaml"
 workflows:
@@ -93,36 +153,28 @@ workflows:
   - file: ./workflows/book-a-checkup.arazzo.yaml
 ```
 
-One tag puts it on a page as a diagram. The diagram plays by itself, every branch included, without sending a request. **Run workflow** then makes the calls:
+One [tag](https://portal.rapidocui.com/docs/writing/markdoc/#workflow) puts it on a page as a diagram:
+
+```markdoc
+{% workflow document="order-a-pet" id="orderPet" view="minimal" animate="tour" /%}
+```
+
+With `animate`, the diagram plays by itself, every branch included, without sending a request. **Run workflow** then makes the calls:
 
 - **With the real API**, as in this demo: it calls the first server in each OpenAPI spec.
 - **With a mock server:** put [RapiMock](https://portal.rapidocui.com/docs/configuration/workflows/#run-against-the-mock) first in that list, and it runs before the API exists.
 
-The same file is a test that runs on every change, and a tool for AI agents at `/mcp`.
+The same file is a test that runs on every change, and a tool for AI agents at `/mcp`, through the Model Context Protocol. [Connect an agent](https://portal.rapidocui.com/docs/tools/mcp-server/#connect-an-agent) shows how to add it to yours.
 
 **See it:** [Order a pet](/docs/store/order-a-pet/) works without an account. [Book a check-up](/docs/clinic/book-a-checkup/) needs one.
 
-### A look of its own
+## What we left at the defaults
 
-An accent color and a stylesheet:
+These work without any setting:
 
-```yaml title="rapidoc.config.yaml"
-theme:
-  primary: "#8fa083"
-  mode: auto
-  css: ./theme.css
-```
+- **Search**, which hides what a reader can't open
+- **A light and dark switch**
+- **Copy page**, which copies a page as Markdown for an AI tool
+- **`llms.txt`** and the **`/mcp`** tools, for AI agents
 
-The stylesheet gives each part of the portal its colors, in light and in dark. The footer you see in light:
-
-```css title="theme.css"
-  --portal-footer-bg: #93a67f;
-  --portal-footer-fg: #1f2a19;
-  --portal-footer-border: #7d916a;
-```
-
-**See it:** switch between light and dark at the top of the page, then read [`theme.css`](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/theme.css).
-
-## What we left alone
-
-Search, dark mode, `llms.txt`, the page as Markdown and an **Edit page** link need no more than a line, or nothing. The [feature tour](/docs/behind/feature-tour/) has them all.
+The [feature list](/docs/behind/feature-tour/) shows where to find them.

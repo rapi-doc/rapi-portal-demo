@@ -1,5 +1,5 @@
 ---
-title: Feature tour
+title: Feature list
 description: Each feature of this portal, where to see it, and the file it comes from.
 ---
 
@@ -17,5 +17,7 @@ Source links go to the [`petstore/`](https://github.com/rapi-doc/rapi-portal-dem
 | Markdown, Markdoc and MDX | [Errors](/docs/errors/), [Quickstart](/docs/quickstart/), [Pet statuses](/docs/store/pet-statuses/) | [docs/](https://github.com/rapi-doc/rapi-portal-demo/tree/main/petstore/docs) |
 | Catalog with categories and locks | [API Catalog](/catalog/) | `apis:` in the config |
 | Search that hides what you can't read | Search for "parvo" signed out, then as the vet | `access:` in the config |
+| Light and dark | The switch at the top of every page | On by default |
+| A page as Markdown | **Copy page**, next to the title of any guide | On by default |
 | Pages for AI tools | [llms.txt](/llms.txt) | On by default |
-| Tools for AI agents | `/mcp`, with a token from the menu under your name | On by default |
+| Tools for AI agents | `/mcp`: pick **Connect an AI agent** in the menu under your name ([how](https://portal.rapidocui.com/docs/tools/mcp-server/#connect-an-agent)) | On by default |

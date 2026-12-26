@@ -131,7 +131,7 @@ describe("the roles table on the page about access", () => {
     for (const [part, scopes] of Object.entries(SCOPES)) {
       for (const [role, cell] of Object.entries(table[part])) {
         const has = scopes.filter((scope) => ROLES[role]?.includes(scope));
-        const expected = cell === "all" ? scopes : cell === "GETs" ? scopes.filter((s) => s.startsWith("read:")) : [];
+        const expected = cell === "all" ? scopes : cell === "read data" ? scopes.filter((s) => s.startsWith("read:")) : [];
         assert.deepEqual(has, expected, `${part}, ${role}: "${cell}"`);
       }
     }

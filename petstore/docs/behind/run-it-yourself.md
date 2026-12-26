@@ -1,11 +1,21 @@
 ---
 title: Run it yourself
-description: Clone the demo, start it, and connect your own identity provider.
+description: Start a portal from your own specs, or run this demo with your own identity provider.
 ---
 
 You need Node.js 22.12 or newer.
 
-## 1. Clone and start the API
+## Start from your own specs
+
+```sh
+npm create rapidoc@latest
+```
+
+It creates a portal from your OpenAPI files. The [RapiDoc Portal docs](https://portal.rapidocui.com/docs/getting-started/quickstart/) take it from there.
+
+## Run this demo
+
+### 1. Clone and start the API
 
 ```sh
 git clone https://github.com/rapi-doc/rapi-portal-demo
@@ -17,7 +27,7 @@ node petstore/backend/server.js
 
 The API is on `http://localhost:4010`. In an API's page, pick the server **On your computer**.
 
-## 2. Start the portal
+### 2. Start the portal
 
 In a second terminal:
 
@@ -27,7 +37,7 @@ deploy/node_modules/.bin/rapidoc dev petstore
 
 The dev server shows every page: it doesn't ask anyone to sign in.
 
-## 3. Add your own sign-in
+### 3. Add your own sign-in
 
 [auth0-setup.md](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/auth0-setup.md) is the checklist we used. Okta, Microsoft Entra ID, Keycloak and any other OpenID Connect provider work too: [Identity providers](https://portal.rapidocui.com/docs/access/providers/).
 
@@ -36,10 +46,4 @@ Put your provider's address in `auth.issuer`, copy `petstore/.env.example` to `p
 ```sh
 deploy/node_modules/.bin/rapidoc build petstore
 node --env-file=petstore/.env deploy/node_modules/.bin/rapidoc serve petstore/dist --port 8090
-```
-
-## Start from your own specs instead
-
-```sh
-npm create rapidoc@latest
 ```

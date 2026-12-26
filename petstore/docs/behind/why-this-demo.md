@@ -3,7 +3,7 @@ title: Why this demo exists
 description: What you can do in it, who can do what, and what it is made of.
 ---
 
-Most demo portals have a page, a reference and nothing behind them. The questions you have before you build your own are about the rest: who sees what, what happens when they press **Try**, how you make it look like your own, and how much work it is.
+Most demo portals have a page, a reference and nothing behind them. The questions you have before you build your own are about the rest: who sees what, what happens when they press **Try**, and how you make it look like your own.
 
 So we built one with all of it, for a pet store that also runs a clinic. In short, you can:
 

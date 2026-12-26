@@ -6,11 +6,11 @@ editUrl: false
 hero:
   layout: split
   title: A Pet Store Portal for your Dev Team, <mark>done right with RapiDoc</mark>
-  tagline: "See what your own developer portal could do: single sign-on, pages that change with your role, guides that run, and API docs where every call is live."
+  tagline: "RapiDoc Portal turns your OpenAPI specs and Markdown into a developer portal. This pet store is a working demo, with single sign-on, pages that change with your role, and API calls you can make from the docs."
   image:
     html: <img src="/hero.svg" alt="A Demo stamp over a dog and a cat on a green hill, next to a live API call, a signed-in vet and a finished workflow" width="680" height="552">
   actions:
-    - text: Take the tour
+    - text: See the features
       link: /docs/behind/feature-tour/
       icon: right-arrow
     - text: Sign in as...
