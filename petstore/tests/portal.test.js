@@ -145,13 +145,14 @@ describe("the roles table on the page about access", () => {
 });
 
 describe("what the pages say about the portal", () => {
-  it("quotes settings that are in the config, or in a spec", () => {
-    const sources = ["rapidoc.config.yaml", ...fs.readdirSync(path.join(PETSTORE, "specs"), { recursive: true }).filter((f) => f.endsWith(".yaml")).map((f) => `specs/${f}`)].map(read);
+  it("quotes what is in the file each snippet names", () => {
     let quotes = 0;
     for (const file of fs.readdirSync(path.join(PETSTORE, "docs/behind"))) {
-      for (const [, quote] of read(`docs/behind/${file}`).matchAll(/```yaml\n([\s\S]*?)```/g)) {
+      for (const [, info, quote] of read(`docs/behind/${file}`).matchAll(/^```(?:yaml|css)(.*)\n([\s\S]*?)^```/gm)) {
+        const source = info.match(/title="([^"]+)"/)?.[1];
+        assert.ok(source, `${file} has a snippet without its file's name:\n${quote}`);
         quotes++;
-        assert.ok(sources.some((source) => source.includes(quote)), `${file} quotes what isn't there:\n${quote}`);
+        assert.ok(read(source).includes(quote), `${file} quotes what isn't in ${source}:\n${quote}`);
       }
     }
     assert.ok(quotes > 5);

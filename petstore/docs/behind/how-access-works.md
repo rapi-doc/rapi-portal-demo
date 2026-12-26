@@ -15,7 +15,7 @@ A pet owner and a vet both open [Add a vaccination](/apis/clinic/vaccinations/) 
 
 The portal sends you to Auth0 and gets back two tokens. The **ID token** says who you are and which roles you have. The **access token** is for the API.
 
-```yaml
+```yaml title="rapidoc.config.yaml"
 auth:
   issuer: https://rapidocui.us.auth0.com/
   claims:
@@ -28,7 +28,7 @@ auth:
 
 The portal's server compares your roles with the rules before it sends a page, a spec or a search result:
 
-```yaml
+```yaml title="rapidoc.config.yaml"
     - path: /apis/clinic/**
       allow: { groups: [pet-owner, vet, reviewer, store-manager] }
 ```
@@ -37,7 +37,7 @@ The portal's server compares your roles with the rules before it sends a page, a
 
 The spec says what the operation needs:
 
-```yaml
+```yaml title="specs/clinic.yaml"
       security:
         - oauth2: [write:records]
 ```
@@ -64,7 +64,7 @@ The API looks for `write:records` in your access token. Auth0 put it there for t
 - **`/apis/clinic` is not `/apis/clinic/**`.** The first protects the overview and leaves its tag pages open. `rapidoc build` stops with an error when that happens.
 - **The first matching rule wins.** Put the exception above the general rule, as this portal does for one staff guide:
 
-```yaml
+```yaml title="rapidoc.config.yaml"
     - path: /docs/staff/adopt-and-vaccinate # uses the Shelters API, which vets can't read
       allow: { groups: [reviewer, store-manager] }
     - path: /docs/staff/**
