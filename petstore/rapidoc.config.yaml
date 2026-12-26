@@ -6,8 +6,8 @@ site:
   description: Buy a pet, book its check-up and keep its health records. A demo of RapiDoc Portal, with sign-in, roles and a live API.
   url: https://petstore.rapidocui.com
   logo:
-    src: /logo.svg
-    text: Petstore
+    src: { light: /logo-light.svg, dark: /logo-dark.svg }
+    alt: Petstore, RapiDoc Demos
   favicon: /logo.svg
   banner:
     message: A demo of RapiDoc Portal. Sign in as a pet owner, a vet or a store manager and see what changes.
