@@ -1,0 +1,232 @@
+/*
+ * The Petstore's colors: forest green on cream in light, sage on cocoa brown in dark.
+ * `theme.primary` in rapidoc.config.yaml is the dark accent; the light one is set here.
+ */
+:root:not([data-theme="light"]) {
+  --portal-bg: #2b2019;
+  --portal-header-bg: #2b2019;
+  --portal-surface: #362a21;
+  --portal-card: #362a21;
+  --portal-card-bg: #362a21;
+  --portal-fg: #dccdb8;
+  --portal-heading: #f3e8d8;
+  --portal-muted: #bda68d;
+  --portal-sidebar-label: #b8977a;
+  --portal-border: #4f3f32;
+  --portal-border-subtle: #3f3126;
+  --portal-header-border: #4f3f32;
+  --portal-hover-bg: rgba(236, 217, 185, 0.07);
+
+  --sl-color-gray-1: #eadcc8;
+  --sl-color-gray-2: #dccdb8;
+  --sl-color-gray-4: #b8977a;
+  --sl-color-gray-6: #31251d;
+
+  --portal-card-shadow: none;
+  --portal-card-inner: transparent;
+  --sl-color-bg-nav: #2b2019;
+
+  --ec-codeBg: #362a21;
+  --ec-frm-edBg: #362a21;
+  --ec-frm-trmBg: #362a21;
+  --ec-frm-inlBtnBg: #362a21;
+  --ec-frm-inlBtnBrd: #362a21;
+}
+
+[data-theme="light"] {
+  --portal-primary: #4e5f4a;
+  --portal-primary-text: #4e5f4a;
+  --portal-on-primary: #ffffff;
+  --sl-color-accent: #4e5f4a;
+  --sl-color-accent-low: #d8dcc6;
+
+  --portal-bg: #f6eddd;
+  --portal-header-bg: #ecdfc8;
+  --portal-surface: #f0e5d1;
+  --portal-card: #f0e5d1;
+  --portal-card-bg: #fbf5e9;
+  --portal-fg: #54453a;
+  --portal-heading: #2e1d14;
+  --portal-muted: #65543f;
+  --portal-sidebar-label: #74573d;
+  --portal-border: #dccbb0;
+  --portal-border-subtle: #e8dbc5;
+  --portal-hover-bg: rgba(107, 74, 46, 0.07);
+
+  --sl-color-bg: #f6eddd;
+  --sl-color-bg-nav: #ecdfc8;
+  --sl-color-bg-inline-code: #eadcc3;
+  --sl-color-black: #f6eddd;
+  --sl-color-gray-1: #2e1d14;
+  --sl-color-gray-2: #3a2418;
+  --sl-color-gray-3: #54453a;
+  --sl-color-gray-4: #6d5745;
+  --sl-color-gray-5: #cfbb9b;
+  --sl-color-gray-6: #f0e5d1;
+  --sl-color-gray-7: #f6eddd;
+}
+
+/* Code: the portal sets white on each block and a blue-grey border on inline code */
+:root[data-theme="light"] .expressive-code.expressive-code:not([data-theme="dark"]) {
+  --ec-codeBg: #fbf5e9;
+  --ec-frm-edBg: #fbf5e9;
+  --ec-frm-trmBg: #fbf5e9;
+  --ec-frm-inlBtnBg: #fbf5e9;
+  --ec-frm-inlBtnBrd: #fbf5e9;
+}
+[data-theme="light"] :not(pre) > code {
+  color: var(--portal-heading);
+  border-color: var(--portal-border);
+}
+
+/* The API reference, and the operations and workflows in the guides, on the same surfaces */
+:is(.portal-api-main rapi-doc, .portal-api-operation rapi-doc-mini, .portal-workflow rapi-flow) {
+  --background: var(--portal-bg);
+  --foreground: var(--portal-fg);
+  --card: var(--portal-card-bg);
+  --border: var(--portal-border);
+  --sidebar: var(--portal-bg);
+}
+
+/* The API reference's sidebar: its filter box and the row under the pointer */
+#portal-api-sidebar {
+  --input-background: var(--portal-card-bg);
+  --input: var(--portal-border);
+  --sidebar-foreground: var(--portal-fg);
+  --sidebar-accent: color-mix(in srgb, var(--portal-bg) 90%, var(--portal-fg));
+  --sidebar-accent-foreground: var(--portal-heading);
+}
+
+/* The search window, on the same surfaces in both themes */
+:root {
+  .portal-search-modal-dialog.portal-search-modal-dialog {
+    background: var(--portal-card-bg);
+    border-color: var(--portal-border);
+  }
+  .portal-search-modal-header.portal-search-modal-header,
+  .portal-search-filter-btn.portal-search-filter-btn {
+    border-color: var(--portal-border);
+  }
+  .portal-search-modal-filters.portal-search-modal-filters,
+  .portal-search-modal-footer.portal-search-modal-footer {
+    background: var(--portal-bg);
+    border-color: var(--portal-border);
+  }
+  .portal-kbd.portal-kbd {
+    background: var(--portal-card-bg);
+    border-color: var(--portal-border);
+    color: var(--portal-fg);
+  }
+}
+
+/* The home page's glow: green on the left and caramel on the right in light, none in dark */
+:root[data-has-hero]:not([data-theme="light"]) body {
+  background-image: none;
+}
+[data-theme="light"][data-has-hero] body {
+  background-image:
+    radial-gradient(
+      55% 45% at 12% 8%,
+      color-mix(in srgb, var(--portal-primary) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(45% 40% at 92% 42%, rgba(168, 98, 46, 0.18), transparent 70%);
+}
+
+/* A low footer: each group of links on one line, next to its title */
+footer.portal-footer-root {
+  padding-top: 1rem;
+
+  .portal-footer-band {
+    padding-bottom: 1rem;
+  }
+  .portal-footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 2.5rem;
+  }
+  .portal-footer-brand-col {
+    gap: 0.375rem;
+    max-width: none;
+  }
+  .portal-footer-desc {
+    max-width: none;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .portal-footer-columns {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .portal-footer-col {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 1.25rem;
+  }
+  .portal-footer-col-title {
+    width: 6rem;
+    margin: 0;
+    font-size: 0.75rem;
+  }
+  .portal-footer-links {
+    flex-flow: row wrap;
+    gap: 0.125rem 1.25rem;
+  }
+  .portal-footer-links li {
+    margin: 0;
+  }
+  .portal-footer-bottom {
+    padding-block: 0.25rem;
+  }
+  @media (min-width: 1024px) {
+    .portal-footer-top {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .portal-footer-brand-col {
+      max-width: 26rem;
+    }
+  }
+  @media (max-width: 767px) {
+    .portal-footer-col-title {
+      width: 100%;
+    }
+    .portal-footer-bottom {
+      flex-direction: row;
+    }
+  }
+}
+
+/* Grass along the top of the footer, which is green under it. The strip is public/grass-*.svg. */
+footer.portal-footer-root {
+  position: relative;
+  margin-top: 5.25rem;
+  border-top: 0;
+  background-color: #93a67f;
+  --portal-fg: #1f2a19;
+  --portal-muted: #26331f;
+  --portal-primary: #26331f;
+  --portal-primary-text: #26331f;
+  --portal-border: #7d916a;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(100% - 1px);
+    height: 84px;
+    background: url("/grass-light.svg") 45% 100% / 1600px 84px repeat-x;
+    pointer-events: none;
+  }
+}
+:root:not([data-theme="light"]) footer.portal-footer-root {
+  background-color: #3a4934;
+  --portal-fg: #f3e8d8;
+  --portal-muted: #dccdb8;
+  --portal-primary: #f3e8d8;
+  --portal-primary-text: #f3e8d8;
+  --portal-border: #51634a;
+
+  &::before {
+    background-image: url("/grass-dark.svg");
+  }
+}

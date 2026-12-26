@@ -3,263 +3,153 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RapiDoc Portal Showcase</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>RapiDoc Portal demos</title>
     <meta
       name="description"
-      content="Developer portals built with RapiDoc Portal. Open each one live, then read the code that made it."
+      content="Two developer portals built with RapiDoc Portal: a pet store with sign-in, workflows and a live API, and GitHub's and Stripe's APIs at full size."
     />
+    <link rel="canonical" href="https://demo.rapidocui.com/" />
     <link rel="icon" href="assets/rapidoc-leaves.svg" type="image/svg+xml" />
-    <style>
-      :root {
-        --bg: #fafaf9;
-        --card: #ffffff;
-        --fg: #1c1917;
-        --muted: #57534e;
-        --line: #e7e5e4;
-        --accent: #ff791a;
-        --accent-fg: #1c1917;
-        --chip: #f5f5f4;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #121110;
-          --card: #1c1a19;
-          --fg: #f5f5f4;
-          --muted: #a8a29e;
-          --line: #2e2b29;
-          --chip: #292524;
-        }
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--fg);
-        font:
-          16px/1.55 system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
-      }
-      a {
-        color: inherit;
-      }
-      .wrap {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 0 16px;
-      }
-      header {
-        padding: 56px 0 32px;
-      }
-      header img {
-        height: 40px;
-        display: block;
-      }
-      .logo-dark {
-        display: none !important;
-      }
-      @media (prefers-color-scheme: dark) {
-        .logo-light {
-          display: none !important;
-        }
-        .logo-dark {
-          display: block !important;
-        }
-      }
-      h1 {
-        font-size: clamp(1.9rem, 4vw, 2.6rem);
-        line-height: 1.15;
-        margin: 28px 0 12px;
-        letter-spacing: -0.02em;
-      }
-      .lead {
-        color: var(--muted);
-        font-size: 1.125rem;
-        max-width: 640px;
-        margin: 0;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 20px;
-        padding: 16px 0 48px;
-      }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-      .card-head {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .card-head img,
-      .card-head svg {
-        width: 40px;
-        height: 40px;
-        flex: none;
-      }
-      h2 {
-        font-size: 1.25rem;
-        margin: 0;
-      }
-      .tag {
-        font-size: 0.75rem;
-        color: var(--muted);
-      }
-      .card p {
-        margin: 0;
-        color: var(--muted);
-      }
-      ul.chips {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      ul.chips li {
-        background: var(--chip);
-        border-radius: 999px;
-        padding: 2px 10px;
-        font-size: 0.8125rem;
-      }
-      .note {
-        font-size: 0.8125rem;
-      }
-      .actions {
-        margin-top: auto;
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 16px;
-        border-radius: 8px;
-        border: 1px solid var(--line);
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.9375rem;
-      }
-      .btn.primary {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: var(--accent-fg);
-      }
-      .btn:hover {
-        filter: brightness(0.95);
-      }
-      .btn:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      .start {
-        border-top: 1px solid var(--line);
-        padding: 32px 0;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px 32px;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .start h3 {
-        margin: 0 0 4px;
-        font-size: 1.0625rem;
-      }
-      .start p {
-        margin: 0;
-        color: var(--muted);
-      }
-      code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        background: var(--chip);
-        border-radius: 6px;
-        padding: 6px 12px;
-        font-size: 0.9375rem;
-      }
-      footer {
-        border-top: 1px solid var(--line);
-        padding: 20px 0 40px;
-        color: var(--muted);
-        font-size: 0.875rem;
-      }
-      footer nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 20px;
-      }
-    </style>
+    <link rel="stylesheet" href="assets/site.css" />
   </head>
   <body>
-    <div class="wrap">
-      <header>
-        <img class="logo-light" src="assets/rapidoc-lockup-light.svg" alt="RapiDoc" />
-        <img class="logo-dark" src="assets/rapidoc-lockup-dark.svg" alt="RapiDoc" />
-        <h1>Portal showcase</h1>
-        <p class="lead">
-          Developer portals built with RapiDoc Portal. Open each one live, then read the code that
-          made it: every portal is a folder of Markdown, OpenAPI specs and one config file.
-        </p>
-      </header>
+    <header class="top wrap">
+      <a class="logo" href="https://rapidocui.com">
+        <picture>
+          <source srcset="assets/rapidoc-lockup-dark.svg" media="(prefers-color-scheme: dark)" />
+          <img src="assets/rapidoc-lockup-light.svg" alt="RapiDoc" width="642" height="108" />
+        </picture>
+      </a>
+      <nav aria-label="RapiDoc">
+        <a href="https://portal.rapidocui.com">Portal docs</a>
+        <a href="https://github.com/rapi-doc/rapi-portal-demo">GitHub</a>
+      </nav>
+    </header>
 
-      <main class="grid">
-        <article class="card">
-          <div class="card-head">
-            <img src="assets/rapidoc-leaves.svg" alt="" />
-            <div>
-              <h2>Large APIs</h2>
-              <span class="tag">Huge specs, open in a blink</span>
-            </div>
-          </div>
+    <main>
+      <div class="intro wrap">
+        <h1>See what RapiDoc Portal can do</h1>
+        <p>
+          Two working developer portals. Click around in them, then read the source: each one is a
+          folder of Markdown, OpenAPI specs and one config file.
+        </p>
+      </div>
+
+      <!-- The front screenshot is in the visitor's theme, the one behind it in the other. -->
+      <article class="demo petstore wrap" aria-labelledby="petstore">
+        <div class="text">
+          <h2 id="petstore">Petstore</h2>
+          <p class="lead">A pet store that also runs a clinic.</p>
           <p>
-            GitHub's and Stripe's APIs, over 7 MB each. See how splitting and pre-rendering a spec
-            compare with loading all of it, timed in your own browser.
+            Sign in as a pet owner, a vet or a store manager, and the guides and APIs you can open
+            change with you. The API behind <b>Try</b> is live, so your orders go through.
           </p>
-          <ul class="chips">
-            <li>GitHub and Stripe</li>
-            <li>Pre-rendered</li>
-            <li>Side-by-side timing</li>
-            <li>Measured guides</li>
-          </ul>
           <div class="actions">
-            <a class="btn primary" href="large-apis/">Open portal</a>
-            <a class="btn" href="https://github.com/rapi-doc/rapi-portal-demo/tree/main/large-apis"
+            <a class="btn" href="https://petstore.rapidocui.com/">Open Petstore</a>
+            <a
+              class="btn quiet"
+              href="https://github.com/rapi-doc/rapi-portal-demo/tree/main/petstore"
+              aria-label="Petstore source"
               >Source</a
             >
           </div>
-        </article>
-
-      </main>
-
-      <section class="start">
-        <div>
-          <h3>Make your own</h3>
-          <p>Scaffold a portal from your OpenAPI specs in a minute.</p>
+          <h3>Try this</h3>
+          <ul class="try">
+            <li>
+              <a href="https://petstore.rapidocui.com/docs/sign-in-as/">Sign in with a test account</a>
+            </li>
+            <li>
+              <a href="https://petstore.rapidocui.com/docs/store/order-a-pet/">Order a pet with a workflow</a>
+            </li>
+            <li>
+              <a href="https://petstore.rapidocui.com/docs/behind/how-access-works/">See how access works</a>
+            </li>
+          </ul>
         </div>
-        <code>npm create rapidoc@latest</code>
-      </section>
+        <a class="shots" href="https://petstore.rapidocui.com/" tabindex="-1" aria-hidden="true">
+          <picture class="shot back">
+            <source srcset="assets/thumbs/petstore-workflow-light.webp" media="(prefers-color-scheme: dark)" />
+            <img src="assets/thumbs/petstore-workflow-dark.webp" alt="" width="1440" height="900" />
+          </picture>
+          <picture class="shot front">
+            <source srcset="assets/thumbs/petstore-home-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img src="assets/thumbs/petstore-home-light.webp" alt="" width="1440" height="900" />
+          </picture>
+        </a>
+      </article>
 
-      <footer>
-        <nav>
-          <a href="https://portal.rapidocui.com">RapiDoc Portal docs</a>
-          <a href="https://github.com/rapi-doc/rapi-portal-demo">Showcase source</a>
-          <a href="https://github.com/rapi-doc/RapiDoc">RapiDoc on GitHub</a>
-          <a href="https://rapidocui.com">rapidocui.com</a>
-        </nav>
-      </footer>
-    </div>
+      <article class="demo large wrap" aria-labelledby="large-apis">
+        <div class="text">
+          <h2 id="large-apis">Large APIs</h2>
+          <p class="lead">Huge specs, open in a blink.</p>
+          <p>
+            GitHub's and Stripe's APIs, over 7 MB each and more than 1,500 operations together. The
+            portal splits and pre-renders them, and you can time the difference in your own browser.
+          </p>
+          <div class="actions">
+            <a class="btn" href="large-apis/">Open Large APIs</a>
+            <a
+              class="btn quiet"
+              href="https://github.com/rapi-doc/rapi-portal-demo/tree/main/large-apis"
+              aria-label="Large APIs source"
+              >Source</a
+            >
+          </div>
+          <h3>Try this</h3>
+          <ul class="try">
+            <li><a href="large-apis/docs/compare/">Race the portal against the component</a></li>
+            <li><a href="large-apis/apis/github/">Browse the GitHub API</a></li>
+            <li><a href="large-apis/docs/how-we-made-it-fast/">Read how we made it fast</a></li>
+          </ul>
+        </div>
+        <a class="shots" href="large-apis/" tabindex="-1" aria-hidden="true">
+          <picture class="shot back">
+            <source srcset="assets/thumbs/large-apis-github-light.webp" media="(prefers-color-scheme: dark)" />
+            <img src="assets/thumbs/large-apis-github-dark.webp" alt="" width="1440" height="900" loading="lazy" />
+          </picture>
+          <picture class="shot front">
+            <source srcset="assets/thumbs/large-apis-home-dark.webp" media="(prefers-color-scheme: dark)" />
+            <img src="assets/thumbs/large-apis-home-light.webp" alt="" width="1440" height="900" loading="lazy" />
+          </picture>
+        </a>
+      </article>
+
+      <section class="start wrap" aria-labelledby="start">
+        <img src="assets/sprout-wave.webp" alt="" width="392" height="360" loading="lazy" />
+        <div>
+          <h2 id="start">Make your own</h2>
+          <p>Start a portal from your OpenAPI specs in a minute.</p>
+          <div class="command">
+            <code id="command">npm create rapidoc@latest</code>
+            <button type="button" id="copy" hidden>Copy</button>
+          </div>
+          <p>
+            <a href="https://portal.rapidocui.com">Read the RapiDoc Portal docs</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <nav aria-label="Footer">
+        <a href="https://rapidocui.com">rapidocui.com</a>
+        <a href="https://github.com/rapi-doc/RapiDoc">RapiDoc on GitHub</a>
+        <a href="https://www.simafri.com/en/managed-vps/">Petstore server sponsored by Simafri</a>
+      </nav>
+      <p>The Large APIs demo is not affiliated with GitHub or Stripe.</p>
+    </footer>
+
+    <script>
+      const copy = document.getElementById("copy");
+      if (navigator.clipboard) {
+        copy.hidden = false;
+        copy.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(document.getElementById("command").textContent);
+          copy.textContent = "Copied";
+          setTimeout(() => (copy.textContent = "Copy"), 2000);
+        });
+      }
+    </script>
   </body>
 </html>
