@@ -40,7 +40,7 @@ workflows:
         successCriteria:
           - condition: $statusCode == 200
         onFailure:
-          - name: justOrdered
+          - name: pickAnother
             type: goto
             stepId: findPet
             criteria:

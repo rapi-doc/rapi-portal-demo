@@ -1,6 +1,6 @@
 # Petstore
 
-A pet store that also runs a clinic: a RapiDoc portal with sign-in, five roles, five APIs, three workflows and an API that answers. The portal explains itself under **Behind this demo** (`docs/behind/`).
+A pet store that also runs a clinic: a RapiDoc portal with sign-in, five roles, five APIs, three workflows and an API that answers. The portal explains itself under **How we built it** (`docs/behind/`).
 
 ```text
 petstore/

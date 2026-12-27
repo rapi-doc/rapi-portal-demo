@@ -131,7 +131,7 @@ describe("the roles table on the page about access", () => {
     for (const [part, scopes] of Object.entries(SCOPES)) {
       for (const [role, cell] of Object.entries(table[part])) {
         const has = scopes.filter((scope) => ROLES[role]?.includes(scope));
-        const expected = cell === "all" ? scopes : cell === "GETs" ? scopes.filter((s) => s.startsWith("read:")) : [];
+        const expected = cell === "all" ? scopes : cell === "read data" ? scopes.filter((s) => s.startsWith("read:")) : [];
         assert.deepEqual(has, expected, `${part}, ${role}: "${cell}"`);
       }
     }
@@ -145,13 +145,14 @@ describe("the roles table on the page about access", () => {
 });
 
 describe("what the pages say about the portal", () => {
-  it("quotes settings that are in the config, or in a spec", () => {
-    const sources = ["rapidoc.config.yaml", ...fs.readdirSync(path.join(PETSTORE, "specs"), { recursive: true }).filter((f) => f.endsWith(".yaml")).map((f) => `specs/${f}`)].map(read);
+  it("quotes what is in the file each snippet names", () => {
     let quotes = 0;
     for (const file of fs.readdirSync(path.join(PETSTORE, "docs/behind"))) {
-      for (const [, quote] of read(`docs/behind/${file}`).matchAll(/```yaml\n([\s\S]*?)```/g)) {
+      for (const [, info, quote] of read(`docs/behind/${file}`).matchAll(/^```(?:yaml|css)(.*)\n([\s\S]*?)^```/gm)) {
+        const source = info.match(/title="([^"]+)"/)?.[1];
+        assert.ok(source, `${file} has a snippet without its file's name:\n${quote}`);
         quotes++;
-        assert.ok(sources.some((source) => source.includes(quote)), `${file} quotes what isn't there:\n${quote}`);
+        assert.ok(read(source).includes(quote), `${file} quotes what isn't in ${source}:\n${quote}`);
       }
     }
     assert.ok(quotes > 5);

@@ -61,7 +61,7 @@ workflows:
         successCriteria:
           - condition: $statusCode == 201
         onFailure:
-          - name: slotTaken
+          - name: pickAnotherSlot
             type: goto
             stepId: findSlot
             criteria:

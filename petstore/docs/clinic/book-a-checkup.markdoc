@@ -5,7 +5,7 @@ description: Two APIs, one booking, and a slot someone else wants too.
 
 The pet comes from the [Clinic API](/apis/clinic/), and the slot from the [Appointments API](/apis/appointments/). Sign in as a **pet owner** to run it.
 
-{% workflow document="book-a-checkup" id="bookCheckup" title="Book a check-up" /%}
+{% workflow document="book-a-checkup" id="bookCheckup" view="minimal" showInfo=false viewPicker=true animate="tour" title="Book a check-up" /%}
 
 ## When the slot is gone
 

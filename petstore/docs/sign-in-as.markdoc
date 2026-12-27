@@ -3,12 +3,12 @@ title: Sign in as...
 description: Five test accounts, and what to try with each.
 ---
 
-Pick an account and sign in with its email and password. The pets, people and invoices are made up, so there is nothing to break: each sign-in works on its own copy of the data.
+Pick an account, press **Sign in** at the top of the page, and use its email and password. The pets, people and invoices are made up, so there is nothing to break: each sign-in works on its own copy of the data.
 
 | Sign in as | Email | Password | Reads | Calls |
 | :--- | :--- | :--- | :--- | :--- |
 | **Pet owner** | `owner@rapidocui.com` | `owner` | Petstore, Appointments, Clinic | Books appointments, reads health records |
-| **Vet** | `vet@rapidocui.com` | `vet` | The same, and the staff guides | Also writes health records |
+| **Vet** | `vet@rapidocui.com` | `vet` | The same, and the staff guides except Adopt and vaccinate | Also writes health records |
 | **Shelter partner** | `partner@rapidocui.com` | `partner` | Petstore, Shelters, partner guides | Lists pets, adds and changes pets in the store |
 | **Reviewer** | `review@rapidocui.com` | `review` | Everything | Nothing that needs a permission |
 | **Store manager** | `manager@rapidocui.com` | `manager` | Everything | Everything |
@@ -17,14 +17,14 @@ Pick an account and sign in with its email and password. The pets, people and in
 
 {% steps %}
 {% step title="Same button, different answer" %}
-Sign in as the **pet owner**, open [Add a vaccination](/apis/clinic/vaccinations/) and send it. You get `403`. Sign out, sign in as the **vet**, and send it again: `201`.
+Sign in as the **pet owner**, open [Add a vaccination](/apis/clinic/vaccinations/) and send it. You get `403` (not allowed). Sign out, sign in as the **vet**, and send it again: `201` (created).
 {% /step %}
-{% step title="Reads everything, calls nothing" %}
+{% step title="Reads everything, calls only what is public" %}
 Sign in as the **reviewer**. Every page opens, and [List invoices](/apis/billing/invoices/) still answers `403`.
 {% /step %}
 {% /steps %}
 
-Reading the docs and calling the API are two separate permissions. [How access works](/docs/behind/how-access-works/) follows one request through both.
+Your role decides which docs you can read. Your permissions decide which calls you can make. [How access works](/docs/behind/how-access-works/) follows one request through both.
 
 {% callout type="tip" title="Start again" %}
 [Reset my data](/apis/petstore/demo/) throws away your copy. The next call starts from fresh data.

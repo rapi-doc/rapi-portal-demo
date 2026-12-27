@@ -12,5 +12,5 @@ description: Which vaccine, for whom, and when.
 Add each one with [Add a vaccination](/apis/clinic/vaccinations/). The API works out `dueOn`.
 
 :::lock{title="A staff page"}
-Pet owners don't see this page, and it isn't in their search results either.
+Pet owners see only its title in the menu, with a lock, and it isn't in their search results.
 :::

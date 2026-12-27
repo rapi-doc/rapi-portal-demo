@@ -1,19 +1,28 @@
 ---
 title: Why this demo exists
-description: What it shows, what is real and what is made up.
+description: What you can do in it, who can do what, and what it is made of.
 ---
 
-Most demo portals have a page, a reference and nothing behind them. The questions you have before you build your own are about the rest: who sees what, what happens when they press **Try**, and how much work it is.
+Most demo portals have a page, a reference and nothing behind them. The questions you have before you build your own are about the rest: who sees what, what happens when they press **Try**, and how you make it look like your own.
 
-So we built a small store with all of it. Everyone knows the Petstore API, and everyone understands a vet appointment, which leaves your attention for the portal.
+So we built one with all of it, for a pet store that also runs a clinic. In short, you can:
 
-| Real | Made up |
+- **Buy a pet:** [find one](/docs/store/find-a-pet/) and [order it](/docs/store/order-a-pet/)
+- **See a vet:** [book a check-up](/docs/clinic/book-a-checkup/) and get [reminders](/docs/clinic/reminders/)
+- **Keep health records:** visits, vaccinations and X-rays
+- **Adopt a pet:** partner shelters list them, with photos
+- **Handle the money:** invoices, payments and refunds
+
+Anyone can browse the pets and order one. The rest depends on your role, and you can [sign in as](/docs/sign-in-as/) each of these:
+
+| Role | What they can do |
 | :--- | :--- |
-| Sign-in, through Auth0 | The store, its pets and its people |
-| Roles that open and close pages | The invoices |
-| An API that checks every token and permission | |
-| Bookings, orders and records that change when you call | |
+| **Pet owner** | Book check-ups and read health records |
+| **Vet** | The same, and complete visits, add vaccinations and upload X-rays |
+| **Shelter partner** | List pets for adoption and update the store's pets |
+| **Reviewer** | Read every page, but not call the protected APIs |
+| **Store manager** | Everything, including invoices and refunds |
 
-**The code is the portal.** It is a folder of Markdown, OpenAPI specs and one config file. The API behind it is a few hundred lines we wrote for this demo, and RapiMock answers for Billing from its spec alone.
+**The code is the portal.** It is a folder of Markdown, OpenAPI specs, one config file and a stylesheet. The API behind it is a few hundred lines we wrote for this demo, and the Billing API has none: RapiMock answers from its OpenAPI spec.
 
 Continue with [how it is set up](/docs/behind/how-it-is-set-up/), or go straight to [how access works](/docs/behind/how-access-works/).
