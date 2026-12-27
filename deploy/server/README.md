@@ -11,7 +11,7 @@ Once, in this order:
 1. [ ] `petstore/auth0-setup.md`: permissions, addresses, roles, test accounts, and the password in the sign-in page.
 2. [ ] GoDaddy: `petstore` with an A record to `46.105.38.83` and an AAAA record to `2001:41d0:203:e39c::1001`.
 3. [ ] Simafri's client area, **Your domains**: add `petstore.rapidocui.com`.
-4. [x] `deploy/package.json` has `@rapidoc/portal` 2.2.0 or newer. Without it, a reader has to paste a token to run a workflow.
+4. [x] `deploy/package.json` has `@rapidoc/portal` 2.3.0 or newer. An older one rejects the config: `auth.picture`, the footer links and the animated workflows are new in 2.3.0.
 5. [ ] On `main`, with all of the above:
 
    ```bash
