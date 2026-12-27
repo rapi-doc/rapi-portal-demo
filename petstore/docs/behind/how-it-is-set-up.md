@@ -1,17 +1,39 @@
 ---
 title: How it is set up
-description: Where the data comes from, where the users live, and what we set in the config.
+description: Where the content, the data and the users come from, and what we set in the config.
 ---
 
 A portal connects three things you mostly have already:
 
-| Part | In this demo | In yours |
-| :--- | :--- | :--- |
-| **Data** | A small API of our own, and RapiMock for the Billing API | Your APIs, or RapiMock until they exist |
-| **Users and roles** | Auth0 | Your own identity provider |
-| **Portal** | Markdown, OpenAPI specs, one config file and a stylesheet | The same |
+| Part | What it does | In this demo | In yours |
+| :--- | :--- | :--- | :--- |
+| **Documentation** | What people read | Markdown, Markdoc, OpenAPI specs and Arazzo workflows | Your own files, in the same formats |
+| **APIs** | What answers when they call an API | A small API of our own, and RapiMock for the Billing API | Your APIs, or RapiMock until they exist |
+| **Users and roles** | Who may read a page or call an API | Auth0 | Your own identity provider |
 
-## Where the data comes from
+One config file and a stylesheet bring them together.
+
+## Where the content and data come from
+
+### Content: files in folders
+
+- **`docs/`** has the guides, in Markdown or Markdoc
+- **`specs/`** has the OpenAPI specs, for the API reference
+- **`workflows/`** has the Arazzo files, for the diagrams you can run
+
+Subfolders group the guides: `docs/store/`, `docs/clinic/`, `docs/staff/`. A page's address follows its folder, so one access rule can protect a whole group.
+
+**Markdoc** is Markdown with tags. One line puts a call that readers can try in the middle of a guide:
+
+```markdoc title="docs/store/order-a-pet.markdoc"
+{% api-operation api="petstore" path="/store/order" method="post" title="Order a pet" /%}
+```
+
+[Other tags](https://portal.rapidocui.com/docs/writing/markdoc/) add workflows, steps and tabs. Calls are drawn by RapiDoc Mini, workflows by RapiFlow.
+
+**See it:** [Order a pet](/docs/store/order-a-pet/) explains a task and lets you do it on the same page.
+
+### Data: a real API or a mock
 
 **Our own API** answers for the store, the appointments, the clinic and the shelters. It is [a few hundred lines](https://github.com/rapi-doc/rapi-portal-demo/tree/main/petstore/backend) and keeps everything in memory, so you can change what you like:
 
@@ -139,13 +161,13 @@ The first one is the default. **See it:** the version menu of the [Appointments 
 
 ### Animate and run workflows from the portal
 
-An API reference lists every call, but not which ones you need for a task, or in what order. To book a check-up, you need three calls, listed in two different API references:
+An API reference doesn't say which calls a task needs, or in what order. To book a check-up, you need three, listed in two different API references:
 
 1. Find your pet, in the Clinic API
 2. Find a free slot, in the Appointments API
 3. Book it, also in the Appointments API, with the pet and the slot from the first two calls
 
-A **workflow file** writes that down: the calls, their order, and what each one passes to the next. It uses Arazzo, the standard format for API workflows:
+An Arazzo file writes that down, with what each call passes to the next. Arazzo is the standard format for API workflows. List your files in the config:
 
 ```yaml title="rapidoc.config.yaml"
 workflows:
@@ -153,7 +175,7 @@ workflows:
   - file: ./workflows/book-a-checkup.arazzo.yaml
 ```
 
-One [tag](https://portal.rapidocui.com/docs/writing/markdoc/#workflow) puts it on a page as a diagram:
+Then one [tag](https://portal.rapidocui.com/docs/writing/markdoc/#workflow) puts it on a page:
 
 ```markdoc
 {% workflow document="order-a-pet" id="orderPet" view="minimal" animate="tour" /%}
