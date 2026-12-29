@@ -1,0 +1,45 @@
+---
+title: Ways to divide a spec
+description: Four ways to cut a large API into pages, and who should decide.
+---
+
+import { page, site } from '../data/figures.js';
+
+Pre-rendering prints each chapter ahead of time. But what is a chapter? That is the one decision worth your time: it decides how fast your docs open, and how easily people find things.
+
+An OpenAPI spec groups its operations with **tags**, such as "refunds" or "customers". The portal uses them as chapters.
+
+| Way | What a reader opens | Good for |
+| :--- | :--- | :--- |
+| **One long page** | The whole API | Small APIs |
+| **One page per tag** | One topic, with all its operations | Most large APIs. The portal does this by default |
+| **Grouped by path** | One topic, named after the address of its operations | Specs without tags |
+| **Big tags, cut again** | One smaller topic | A tag with 100 operations or more |
+
+## One long page
+
+You scroll, and everything is there. It's pleasant for 20 operations. For GitHub's, over 900, the page needs {page('github', 'gists', 'read').content} before you can read it.
+
+## One page per tag
+
+This is what the portal does when you change nothing. A reader who came for refunds opens the refunds page, and gets only that.
+
+**Why not one page per operation?** Readers compare. They look at "create a refund", then at "update a refund". On one page, that is a scroll. On two, it's another wait.
+
+## Grouped by path
+
+Stripe's spec has over 600 operations and no tags at all, so there is nothing to cut along. But their addresses give a hint: everything under `/v1/refunds` is about refunds. Grouping them that way gave us {site('stripe', 'default').pages} pages.
+
+The portal can do this for you, with [one setting](/docs/tune-your-portal/#1-look-at-your-tags).
+
+## Big tags, cut again
+
+GitHub has one tag for repositories, with 163 operations. That is a book, not a chapter. Smaller tags, such as "branches" and "webhooks", would make it easier to find things.
+
+The portal won't do this for you. It follows the tags in your spec, and doesn't make up its own. Here we left GitHub's spec as it is, so you can see [how such a page looks](/apis/github/repos/).
+
+## Who should decide
+
+You, more than your developers. You know what your customers come to look up. Write down those topics, and ask your developers to use them as tags. It changes how the docs are grouped, and nothing in the API itself.
+
+**See it:** the sidebar of the [GitHub API](/apis/github/) is made of GitHub's own tags. Next: [what you gain, and what it costs](/docs/gains-and-costs/).

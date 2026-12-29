@@ -1,0 +1,26 @@
+---
+// The component with specs of three sizes, and on a slower phone, from data/measurements.json
+import { page, specSize } from '../data/figures.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const component = (api, tag, device) => page(api, tag, 'component', device).content;
+const portal = (device) => page('github', 'gists', 'default', device).content;
+const rows = [
+  { name: 'Small, like the Petstore’s', size: specSize('petstore'), component: component('petstore', 'pet') },
+  { name: 'Medium, like YouTube’s', size: specSize('youtube'), component: component('youtube', 'videos') },
+  { name: 'Large, like GitHub’s', size: '8.6 MB', component: component('github', 'gists'), portal: portal() },
+  { name: 'Large, on a slower phone', size: '8.6 MB', component: component('github', 'gists', 'phone'), portal: portal('phone') },
+];
+---
+
+<table>
+  <thead>
+    <tr><th>Your spec</th><th>Size</th><th>Component</th><th>Pre-rendered</th></tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr><td>{row.name}</td><td>{row.size}</td><td>{row.component}</td><td>{row.portal ? <strong>{row.portal}</strong> : 'Not needed'}</td></tr>
+    ))}
+  </tbody>
+</table>
+<p><small>How long until you can read the page. The slower phone is simulated. <a href={`${base}/docs/how-we-made-it-fast/#check-our-numbers`}>How we measured</a></small></p>

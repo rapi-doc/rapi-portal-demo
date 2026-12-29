@@ -48,15 +48,23 @@ const VARIANTS = {
 // Every variant on the guide's tag; the others only as they are in the portal, and in the plain component
 const PAGES = [
   ...Object.keys(VARIANTS).map((variant) => ["github", "gists", variant]),
-  ["github", "repos-branch-protection", "default"],
+  ["github", "repos", "default"],
   ...["refunds", "customers"].map((tag) => ["stripe", tag, "default"]),
   ...[
     ["github", "gists"],
-    ["github", "repos-branch-protection"],
+    ["github", "repos"],
     ["stripe", "refunds"],
     ["stripe", "customers"],
   ].map(([api, tag]) => [api, tag, "component"]),
+  // A slower phone, for the guide on why large APIs feel slow
+  ["github", "gists", "component", { device: "phone" }],
+  ["github", "gists", "default", { device: "phone" }],
+  // Smaller specs in the plain component, to show where it is enough
+  ["petstore", "pet", "component", { spec: "../petstore/specs/petstore.yaml" }],
+  ["youtube", "videos", "component", { spec: "../../rapidoc/sites/rapidoc/public/specs/youtube.yaml" }],
 ];
+// How many times slower than this computer its processor is, and how tall and wide its screen
+const PHONE = { cpu: 4, viewport: { width: 390, height: 844 } };
 
 // Beside the packages: a portal 2.1.0 build fails when its folder and theirs have no parent in common
 const work = path.join(project, ".measure-temp");
@@ -77,6 +85,7 @@ async function build(api, variant) {
   fs.mkdirSync(path.join(dir, "docs"), { recursive: true });
   fs.writeFileSync(path.join(dir, "docs/index.md"), "# Large APIs\n");
   fs.cpSync(path.join(project, "public"), path.join(dir, "public"), { recursive: true });
+  fs.copyFileSync(path.join(project, "theme.css"), path.join(dir, "theme.css"));
   const spec = config.apis.find((one) => one.id === api);
   fs.mkdirSync(path.join(dir, "specs"));
   fs.copyFileSync(path.join(project, spec.spec), path.join(dir, spec.spec));
@@ -104,11 +113,13 @@ const TYPES = {
   ".yaml": "text/yaml",
   ".svg": "image/svg+xml",
 };
-async function serve(root) {
+/** `specFile`: another spec to give the component in place of GitHub's. */
+async function serve(root, specFile) {
   const compressed = new Map();
   const server = http.createServer((request, response) => {
     let file = path.join(root, decodeURIComponent(new URL(request.url, "http://x").pathname));
-    if (!file.startsWith(root) || !fs.existsSync(file)) return response.writeHead(404).end();
+    if (specFile && file.endsWith("/specs/github.yaml")) file = specFile;
+    else if (!file.startsWith(root) || !fs.existsSync(file)) return response.writeHead(404).end();
     if (fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
     if (!fs.existsSync(file)) return response.writeHead(404).end();
     if (!compressed.has(file)) compressed.set(file, zlib.gzipSync(fs.readFileSync(file)));
@@ -127,12 +138,14 @@ async function serve(root) {
 const watch = fs.readFileSync(path.join(project, "public/compare/ready.js"), "utf8");
 
 /** One load with an empty cache. */
-async function load(browser, url) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+async function load(browser, url, device) {
+  const viewport = device === "phone" ? PHONE.viewport : { width: 1280, height: 900 };
+  const context = await browser.newContext({ viewport });
   try {
     const page = await context.newPage();
     const session = await context.newCDPSession(page);
     await session.send("Network.enable");
+    if (device === "phone") await session.send("Emulation.setCPUThrottlingRate", { rate: PHONE.cpu });
     await session.send("Network.emulateNetworkConditions", {
       offline: false,
       latency: NETWORK.latency,
@@ -152,7 +165,7 @@ async function load(browser, url) {
 }
 
 try {
-  const builds = [...new Set(PAGES.map(([api, , v]) => `${api} ${v === "component" ? "default" : v}`))];
+  const builds = [...new Set(PAGES.filter(([, , , options]) => !options?.spec).map(([api, , v]) => `${api} ${v === "component" ? "default" : v}`))];
   const sites = {};
   const queue = [...builds];
   await Promise.all(
@@ -167,19 +180,23 @@ try {
 
   const browser = await playwright.chromium.launch({ channel: "chrome" });
   const pages = [];
-  for (const [api, tag, variant] of PAGES) {
-    const server = await serve(outOf(api, variant === "component" ? "default" : variant));
+  for (const [api, tag, variant, { device, spec } = {}] of PAGES) {
+    const specFile = spec && path.join(project, spec);
+    const siteOf = specFile ? "github" : api;
+    const server = await serve(outOf(siteOf, variant === "component" ? "default" : variant), specFile);
     const url =
       variant === "component"
-        ? `${server.url}/compare/component.html?api=${api}&tag=${tag}`
+        ? `${server.url}/compare/component.html?api=${siteOf}&tag=${tag}`
         : `${server.url}/apis/${api}/${tag}/`;
-    await load(browser, url); // not counted: the server compresses its files, Chrome starts up
+    await load(browser, url, device); // not counted: the server compresses its files, Chrome starts up
     const loads = [];
-    for (let i = 0; i < RUNS; i += 1) loads.push(await load(browser, url));
+    for (let i = 0; i < RUNS; i += 1) loads.push(await load(browser, url, device));
     const result = {
       api,
       tag,
       variant,
+      ...(device && { device }),
+      ...(specFile && { specBytes: fs.statSync(specFile).size }),
       contentMs: Math.round(median(loads.map((one) => one.content))),
       readyMs: Math.round(median(loads.map((one) => one.ready))),
       readyRangeMs: [
@@ -201,6 +218,7 @@ try {
     measured: new Date().toISOString().slice(0, 10),
     versions: { portal: versionOf("@rapidoc/portal"), rapidoc: versionOf("rapidoc"), chrome },
     network: NETWORK.name,
+    phone: `processor ${PHONE.cpu} times slower`,
     runs: RUNS,
     variants: VARIANTS,
     sites,

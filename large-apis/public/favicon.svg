@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Pre-rendering">
+<style>g{stroke:#111827}.t{fill:#111827}@media(prefers-color-scheme:dark){g{stroke:#f4f5f8}.t{fill:#f4f5f8}}</style>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M0 0H64V64H0Z" fill="#fff"/><rect x="25" y="5" width="32" height="42" rx="4" transform="rotate(8 41 26)" fill="#000" stroke="#000" stroke-width="11"/></mask>
+<g fill="none" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><g mask="url(#m)"><path class="t" d="M9 20H36a4 4 0 0 1 4 4V46H5V24A4 4 0 0 1 9 20Z" fill-opacity=".16"/><path d="M5 46V59H40V46M5 52.500H40"/></g><g transform="rotate(8 41 26)"><rect x="25" y="5" width="32" height="42" rx="4"/><path d="M34 16H48M34 26H48M34 36H42"/></g></g>
+</svg>
