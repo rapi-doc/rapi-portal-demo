@@ -1,0 +1,30 @@
+/* Large enough to read the logo's second line */
+[data-portal-region="header"] .portal-brand-img {
+  height: 2.25rem;
+}
+
+/* A low footer: the logo and one line of links */
+[data-portal-region="footer"] {
+  padding-top: 1rem;
+
+  .portal-footer-band {
+    padding-bottom: 1rem;
+  }
+  .portal-footer-top {
+    row-gap: 1rem;
+  }
+  .portal-footer-desc {
+    display: none; /* the site's description, which the logo stands for here */
+  }
+  .portal-brand-img {
+    height: 2.25rem;
+    max-width: none;
+  }
+  .portal-footer-links {
+    align-items: center;
+  }
+  .portal-footer-bottom {
+    flex-direction: row;
+    padding-block: 0.25rem;
+  }
+}

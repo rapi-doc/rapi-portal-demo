@@ -1,33 +1,28 @@
 ---
-title: Large APIs
-description: GitHub's and Stripe's APIs in a RapiDoc portal. See how a huge OpenAPI spec opens in a fraction of a second, and what it costs.
+title: Pre-rendering
+description: A RapiDoc Portal demo. GitHub's and Stripe's API references open in a blink, because their pages are drawn before anyone visits.
 template: splash
 hero:
-  title: Huge APIs, open in a blink
-  tagline: GitHub's and Stripe's OpenAPI specs are over 7 MB each. The pages we timed here show in about 0.2 seconds.
+  title: Large APIs that open in a blink
+  tagline: When an API grows, its docs get slow. Pre-rendering does the slow work once, before anyone visits. Try it here with two of the largest public APIs, GitHub's and Stripe's.
   actions:
     - text: See the difference
       link: /docs/compare
-    - text: How we made it fast
-      link: /docs/how-we-made-it-fast
+    - text: Why large APIs feel slow
+      link: /docs/why-large-apis-feel-slow
       variant: secondary
 ---
 
 import { CardGrid, LinkCard } from '@rapidoc/portal/components';
-import ResultsTable from '../components/ResultsTable.astro';
-import { sooner } from '../data/figures.js';
+import SpeedBars from '../components/SpeedBars.astro';
 
-## The same spec, {sooner.least} to {sooner.most} times sooner
+## Same API, same page, less waiting
 
-RapiDoc's web component is quick for a spec of this size: about two seconds. A portal can do better, because it does the slow work once, when the site is built, and not in every reader's browser.
-
-<ResultsTable />
+<SpeedBars />
 
 ## Look around
 
 <CardGrid>
-  <LinkCard title="GitHub API" description="908 operations and 219 webhook events, in 153 tags." href="/apis/github" />
-  <LinkCard title="Stripe API" description="644 operations with very deep schemas, in 80 tags." href="/apis/stripe" />
-  <LinkCard title="See the difference" description="Time the component and the portal in your own browser." href="/docs/compare" />
-  <LinkCard title="Tune your own portal" description="Which settings to use for which spec." href="/docs/tune-your-portal" />
+  <LinkCard title="GitHub API" description="Over 900 operations, from an 8.6 MB spec." href="/apis/github" />
+  <LinkCard title="Stripe API" description="Over 600 operations, with very detailed data." href="/apis/stripe" />
 </CardGrid>

@@ -1,0 +1,36 @@
+---
+title: What you gain, and what it costs
+description: Pre-rendering for readers, search engines and AI tools, and what you pay for it.
+---
+
+import GainsTable from '../components/GainsTable.astro';
+import { page, site } from '../data/figures.js';
+
+Here is GitHub's API, shown both ways:
+
+<GainsTable />
+
+## Search engines find the right page
+
+Someone searches for how to refund a payment. With one page for the whole API, a search engine has one result to offer, for everything. With pre-rendering, refunds have a page of their own, with its own address, title and description.
+
+Google can run JavaScript, but it still [recommends pre-rendering](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics): pages are faster, and not every search engine can do what Google does.
+
+This demo is hidden from search engines on purpose. It is a copy of other companies' docs, and shouldn't compete with them.
+
+## AI tools can read your docs
+
+Many developers now ask an AI tool before they open your docs. Many of these tools don't run JavaScript: [a study by Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler) from 2024 found that the crawlers of ChatGPT and Claude don't. They only see what is already in the page.
+
+**See it:** open [See the difference](/docs/compare/), tick **Turn JavaScript off in both** and load them. One page is empty. The other has your docs.
+
+## What it costs
+
+- **You publish again after a change.** The pages are printed ahead of time, so a new version of the spec shows after the next publish. Your developers can make that happen by itself when the spec changes.
+- **More files to host.** GitHub's API takes {site('github', 'default').size}, because each page brings all it needs. Space is cheap, but some hosts have a limit.
+- **Very detailed pages are shortened for search engines and AI tools.** Google reads only the start of a very large page. Stripe's data is so detailed that {site('stripe', 'default').pagesWithLess} of its {site('stripe', 'default').pages} pages leave some of it out there. Your readers still see everything.
+- **Buttons come a moment after the text.** You can read after {page('github', 'gists', 'default').content}, and tabs and search answer after {page('github', 'gists', 'default').ready}. People read first and click later.
+
+For a small API, the gain in speed is too small to matter. For a large one, we think it's a good trade.
+
+**Ready to try it?** [Tune your own portal](/docs/tune-your-portal/) is for the person who will set it up.

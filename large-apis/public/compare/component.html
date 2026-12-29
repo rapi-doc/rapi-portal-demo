@@ -26,6 +26,8 @@
           "allow-authentication": "false",
           "allow-server-selection": "false",
           "update-route": "false",
+          // Stripe's spec has no tags: the same setting as in rapidoc.config.yaml
+          "generate-missing-tags": String(api === "stripe"),
           "color-scheme": query.get("scheme") === "dark" ? "dark" : "light",
         };
         for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);

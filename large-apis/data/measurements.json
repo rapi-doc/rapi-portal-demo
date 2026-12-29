@@ -1,11 +1,12 @@
 {
-  "measured": "2026-12-25",
+  "measured": "2026-12-27",
   "versions": {
-    "portal": "2.1.0",
-    "rapidoc": "16.0.1",
+    "portal": "2.4.0",
+    "rapidoc": "16.1.0",
     "chrome": "159.0.8154.113"
   },
   "network": "10 Mbps, 40 ms",
+  "phone": "processor 4 times slower",
   "runs": 5,
   "variants": {
     "read": {
@@ -42,39 +43,39 @@
   "sites": {
     "github": {
       "read": {
-        "siteBytes": 192387086,
-        "pages": 153,
+        "siteBytes": 49277300,
+        "pages": 34,
         "pagesWithLess": 0
       },
       "tag": {
-        "siteBytes": 192386932,
-        "pages": 153,
-        "pagesWithLess": 0
-      },
-      "split": {
-        "siteBytes": 266089946,
-        "pages": 153,
+        "siteBytes": 49277265,
+        "pages": 34,
         "pagesWithLess": 0
       },
       "prerenderOnly": {
-        "siteBytes": 225609581,
-        "pages": 153,
-        "pagesWithLess": 13
+        "siteBytes": 58429076,
+        "pages": 34,
+        "pagesWithLess": 6
+      },
+      "split": {
+        "siteBytes": 69919847,
+        "pages": 34,
+        "pagesWithLess": 0
       },
       "default": {
-        "siteBytes": 299312595,
-        "pages": 153,
-        "pagesWithLess": 13
+        "siteBytes": 79071658,
+        "pages": 34,
+        "pagesWithLess": 6
       },
       "prerenderAll": {
-        "siteBytes": 323028215,
-        "pages": 153,
+        "siteBytes": 105215661,
+        "pages": 34,
         "pagesWithLess": 0
       }
     },
     "stripe": {
       "default": {
-        "siteBytes": 153099147,
+        "siteBytes": 151265269,
         "pages": 80,
         "pagesWithLess": 79
       }
@@ -85,157 +86,209 @@
       "api": "github",
       "tag": "gists",
       "variant": "read",
-      "contentMs": 5451,
-      "readyMs": 5451,
+      "contentMs": 5381,
+      "readyMs": 5381,
       "readyRangeMs": [
-        5311,
-        5571
+        5329,
+        5656
       ],
-      "downloadBytes": 1040207
+      "downloadBytes": 1031731
     },
     {
       "api": "github",
       "tag": "gists",
       "variant": "tag",
-      "contentMs": 2008,
-      "readyMs": 2008,
+      "contentMs": 1947,
+      "readyMs": 1947,
       "readyRangeMs": [
-        1986,
-        2048
+        1940,
+        2008
       ],
-      "downloadBytes": 1034830
+      "downloadBytes": 1026357
     },
     {
       "api": "github",
       "tag": "gists",
       "variant": "split",
-      "contentMs": 440,
-      "readyMs": 440,
+      "contentMs": 419,
+      "readyMs": 419,
       "readyRangeMs": [
-        434,
-        449
+        418,
+        423
       ],
-      "downloadBytes": 348388
+      "downloadBytes": 342842
     },
     {
       "api": "github",
       "tag": "gists",
       "variant": "default",
-      "contentMs": 212,
-      "readyMs": 511,
+      "contentMs": 215,
+      "readyMs": 501,
       "readyRangeMs": [
-        510,
-        512
+        497,
+        502
       ],
-      "downloadBytes": 389413
+      "downloadBytes": 384454
     },
     {
       "api": "github",
       "tag": "gists",
       "variant": "prerenderOnly",
-      "contentMs": 218,
-      "readyMs": 2082,
+      "contentMs": 216,
+      "readyMs": 2037,
       "readyRangeMs": [
-        2050,
-        2086
+        2012,
+        2040
       ],
-      "downloadBytes": 1076066
+      "downloadBytes": 1067929
     },
     {
       "api": "github",
       "tag": "gists",
       "variant": "prerenderAll",
-      "contentMs": 212,
-      "readyMs": 512,
+      "contentMs": 211,
+      "readyMs": 498,
       "readyRangeMs": [
-        507,
-        513
+        498,
+        502
       ],
-      "downloadBytes": 389413
+      "downloadBytes": 384454
     },
     {
       "api": "github",
-      "tag": "repos-branch-protection",
+      "tag": "repos",
       "variant": "default",
-      "contentMs": 223,
-      "readyMs": 580,
+      "contentMs": 262,
+      "readyMs": 952,
       "readyRangeMs": [
-        577,
-        584
+        909,
+        960
       ],
-      "downloadBytes": 408722
+      "downloadBytes": 547671
     },
     {
       "api": "stripe",
       "tag": "refunds",
       "variant": "default",
-      "contentMs": 171,
-      "readyMs": 540,
+      "contentMs": 176,
+      "readyMs": 535,
       "readyRangeMs": [
-        536,
-        549
+        534,
+        543
       ],
-      "downloadBytes": 475115
+      "downloadBytes": 476224
     },
     {
       "api": "stripe",
       "tag": "customers",
       "variant": "default",
       "contentMs": 197,
-      "readyMs": 806,
+      "readyMs": 793,
       "readyRangeMs": [
-        777,
-        807
+        790,
+        800
       ],
-      "downloadBytes": 522602
+      "downloadBytes": 523754
     },
     {
       "api": "github",
       "tag": "gists",
       "variant": "component",
-      "contentMs": 1966,
-      "readyMs": 1966,
+      "contentMs": 1949,
+      "readyMs": 1950,
       "readyRangeMs": [
-        1961,
-        1977
+        1944,
+        1960
       ],
-      "downloadBytes": 948524
+      "downloadBytes": 944278
     },
     {
       "api": "github",
-      "tag": "repos-branch-protection",
+      "tag": "repos",
       "variant": "component",
-      "contentMs": 1989,
-      "readyMs": 1989,
+      "contentMs": 2172,
+      "readyMs": 2172,
       "readyRangeMs": [
-        1985,
-        1995
+        2153,
+        2179
       ],
-      "downloadBytes": 948524
+      "downloadBytes": 944278
     },
     {
       "api": "stripe",
       "tag": "refunds",
       "variant": "component",
-      "contentMs": 1668,
-      "readyMs": 1668,
+      "contentMs": 1673,
+      "readyMs": 1673,
       "readyRangeMs": [
-        1644,
-        1679
+        1661,
+        1701
       ],
-      "downloadBytes": 950257
+      "downloadBytes": 970737
     },
     {
       "api": "stripe",
       "tag": "customers",
       "variant": "component",
-      "contentMs": 1908,
-      "readyMs": 1908,
+      "contentMs": 1944,
+      "readyMs": 1944,
       "readyRangeMs": [
-        1888,
-        1933
+        1910,
+        1963
       ],
-      "downloadBytes": 950257
+      "downloadBytes": 970737
+    },
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "component",
+      "device": "phone",
+      "contentMs": 4845,
+      "readyMs": 4846,
+      "readyRangeMs": [
+        4815,
+        4860
+      ],
+      "downloadBytes": 944278
+    },
+    {
+      "api": "github",
+      "tag": "gists",
+      "variant": "default",
+      "device": "phone",
+      "contentMs": 257,
+      "readyMs": 1073,
+      "readyRangeMs": [
+        1017,
+        1145
+      ],
+      "downloadBytes": 383805
+    },
+    {
+      "api": "petstore",
+      "tag": "pet",
+      "variant": "component",
+      "specBytes": 25863,
+      "contentMs": 403,
+      "readyMs": 403,
+      "readyRangeMs": [
+        401,
+        412
+      ],
+      "downloadBytes": 225037
+    },
+    {
+      "api": "youtube",
+      "tag": "videos",
+      "variant": "component",
+      "specBytes": 432558,
+      "contentMs": 520,
+      "readyMs": 520,
+      "readyRangeMs": [
+        505,
+        540
+      ],
+      "downloadBytes": 269787
     }
   ]
 }

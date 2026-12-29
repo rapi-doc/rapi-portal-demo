@@ -7,6 +7,7 @@ const steps = [
   { name: '2. One tag at a time', setting: 'render-style: tag', variant: 'tag' },
   { name: '3. Only that tag’s part of the spec', setting: 'splitByTag: auto', variant: 'split' },
   { name: '4. Content already in the HTML', setting: 'prerender: auto', variant: 'default' },
+  { name: 'Step 4 without step 3', setting: 'splitByTag: false', variant: 'prerenderOnly' },
 ].map((step) => ({ ...step, ...page('github', 'gists', step.variant), size: site('github', step.variant).size }));
 ---
 

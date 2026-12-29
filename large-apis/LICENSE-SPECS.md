@@ -1,6 +1,6 @@
 # Licenses of the specs
 
-`specs/github.yaml` and `specs/stripe.yaml` are changed copies (only their tags) of files published under the MIT License.
+`specs/github.yaml` and `specs/stripe.yaml` are unchanged copies of files published under the MIT License.
 
 ## GitHub, from github/rest-api-description
 

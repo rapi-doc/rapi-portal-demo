@@ -1,0 +1,25 @@
+---
+// The plain component against pre-rendered pages, for a product manager. Times and sizes: data/measurements.json
+import { page, site } from '../data/figures.js';
+
+const time = (variant, device) => page('github', 'gists', variant, device).content;
+const rows = [
+  { name: 'A reader waits', component: time('component'), portal: time('default') },
+  { name: 'On a slower phone', component: time('component', 'phone'), portal: time('default', 'phone') },
+  { name: 'Search engines find', component: 'One page for the whole API', portal: 'A page for each topic' },
+  { name: 'A tool without JavaScript sees', component: 'An empty page', portal: 'The text of the docs' },
+  { name: 'A change in the spec shows', component: 'At once', portal: 'When you publish again' },
+  { name: 'Files to host', component: 'The spec and one page', portal: site('github', 'default').size },
+];
+---
+
+<table>
+  <thead>
+    <tr><th></th><th>Web component</th><th>Pre-rendered</th></tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr><td><strong>{row.name}</strong></td><td>{row.component}</td><td>{row.portal}</td></tr>
+    ))}
+  </tbody>
+</table>

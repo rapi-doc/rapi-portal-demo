@@ -1,0 +1,45 @@
+---
+title: Why large APIs feel slow
+description: What happens when an API reference grows, how pre-rendering helps, and when you don't need it.
+---
+
+import WhenEnough from '../components/WhenEnough.astro';
+import WhoDoesTheWork from '../components/WhoDoesTheWork.astro';
+import { page } from '../data/figures.js';
+
+Your API grew. Its OpenAPI spec is now 8 MB, with over 900 operations. A developer who may become your customer opens the docs to read about refunds, and waits.
+
+Nothing is broken. The browser just has too much to do.
+
+## One page, or the whole encyclopedia
+
+It's like asking for one page of an encyclopedia and getting every volume, unprinted. Before anyone can read a word, the browser has to:
+
+1. **Download** the whole spec
+2. **Sort** it, to find out what belongs together
+3. **Draw** the page
+
+And it does this for every reader, each time they open the docs.
+
+## Do the work once
+
+RapiDoc Portal does that work ahead of time, when you publish your docs:
+
+- It **cuts** the spec into chapters: refunds, customers, invoices.
+- It **prints** each chapter as a finished web page.
+
+The reader opens one finished page. That is **pre-rendering**: the page is drawn before anyone asks for it.
+
+<WhoDoesTheWork />
+
+**Why cut it, and not only print it?** We tried that. The page shows quickly, but its menus and search only answer after {page('github', 'gists', 'prerenderOnly').ready}, because the browser still has the whole spec to sort.
+
+## When you don't need it
+
+You may know RapiDoc as a web component: one tag that you add to any page. It draws the docs in the reader's browser, so there is nothing to build, and it always shows your latest spec. For a small or medium API, that is enough:
+
+<WhenEnough />
+
+In a portal you don't have to decide: it starts cutting by itself when a spec file is over 1 MB.
+
+**See it:** [run both side by side](/docs/compare/) in your own browser. Your developers will want to read [how we made it fast](/docs/how-we-made-it-fast/).
