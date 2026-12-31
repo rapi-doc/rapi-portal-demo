@@ -30,15 +30,29 @@ navigation:
     icon: book
     items:
       - label: Start here
-        items: [quickstart, sign-in-as, errors]
+        items:
+          - { slug: quickstart, icon: rocket-launch }
+          - { slug: sign-in-as, icon: user-switch }
+          - { slug: errors, icon: warning }
       - label: Store
-        items: [store/find-a-pet, store/order-a-pet, store/pet-statuses]
+        items:
+          - { slug: store/find-a-pet, icon: paw-print }
+          - { slug: store/order-a-pet, icon: shopping-cart }
+          - { slug: store/pet-statuses, icon: tag }
       - label: Clinic
-        items: [clinic/book-a-checkup, clinic/reminders, clinic/waiting-room]
+        items:
+          - { slug: clinic/book-a-checkup, icon: calendar-check }
+          - { slug: clinic/reminders, icon: bell }
+          - { slug: clinic/waiting-room, icon: clock }
       - label: Staff
-        items: [staff/vaccination-schedule, staff/refund-runbook, staff/adopt-and-vaccinate]
+        items:
+          - { slug: staff/vaccination-schedule, icon: syringe }
+          - { slug: staff/refund-runbook, icon: receipt }
+          - { slug: staff/adopt-and-vaccinate, icon: heart }
       - label: Partners
-        items: [partners/list-a-pet, partners/upload-photos]
+        items:
+          - { slug: partners/list-a-pet, icon: list-plus }
+          - { slug: partners/upload-photos, icon: camera }
   - label: Petstore API
     icon: code
     api: petstore
