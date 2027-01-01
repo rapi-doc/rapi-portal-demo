@@ -4,7 +4,7 @@ import { conditions, page } from '../data/figures.js';
 
 const rows = [
   { name: 'GitHub, Gists', api: 'github', tag: 'gists' },
-  { name: 'GitHub, Branch protection', api: 'github', tag: 'repos-branch-protection' },
+  { name: 'GitHub, Repos', api: 'github', tag: 'repos' },
   { name: 'Stripe, Refunds', api: 'stripe', tag: 'refunds' },
   { name: 'Stripe, Customers', api: 'stripe', tag: 'customers' },
 ].map((row) => ({ ...row, component: page(row.api, row.tag, 'component'), portal: page(row.api, row.tag, 'default') }));

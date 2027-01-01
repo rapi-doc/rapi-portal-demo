@@ -1,0 +1,30 @@
+---
+// One result as two bars: how long until GitHub's Gists operations can be read. From data/measurements.json.
+import { page, share } from '../data/figures.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const bars = [
+  { name: 'Drawn in the reader’s browser', time: page('github', 'gists', 'component').content, width: 100 },
+  { name: 'Pre-rendered', time: page('github', 'gists', 'default').content, width: share('github', 'gists'), fast: true },
+];
+---
+
+<div class="bars not-content">
+  {bars.map((bar) => (
+    <div class:list={['bar', { fast: bar.fast }]}>
+      <span class="name">{bar.name}</span>
+      <span class="track"><span class="fill" style={`width: ${bar.width}%`}></span><strong>{bar.time}</strong></span>
+    </div>
+  ))}
+</div>
+<p><small>How long until you can read one page of GitHub’s API reference, on a 10 Mbps connection. <a href={`${base}/docs/how-we-made-it-fast/#check-our-numbers`}>How we measured</a></small></p>
+
+<style>
+  .bars { display: grid; gap: 1rem; margin-block: 1.5rem 1rem; }
+  .bar { display: grid; gap: 0.35rem; }
+  .name { color: var(--portal-fg); }
+  .track { display: flex; align-items: center; gap: 0.75rem; padding-right: 4rem; }
+  .track strong { color: var(--portal-heading); font-size: 1.25rem; white-space: nowrap; margin-right: -4rem; }
+  .fill { height: 2rem; border-radius: 0.375rem; background: var(--portal-border); }
+  .fast .fill { background: var(--sl-color-accent); }
+</style>

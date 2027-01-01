@@ -128,7 +128,7 @@ footer:
   columns:
     - links:
         - { label: RapiDoc Portal, href: "https://portal.rapidocui.com/" }
-        - { label: Large APIs demo, href: "https://demo.rapidocui.com/large-apis/" }
+        - { label: Pre-rendering demo, href: "https://demo.rapidocui.com/large-apis/" }
         - { label: Sponsored by, href: "https://www.simafri.com/en/managed-vps/" }
   social:
     - { icon: github, href: "https://github.com/rapi-doc/rapi-portal-demo/tree/main/petstore" }

@@ -7,7 +7,7 @@ Example developer portals built with [RapiDoc Portal](https://github.com/rapi-do
 | Example | What it shows |
 | :--- | :--- |
 | [`petstore/`](petstore/) | A pet store with a clinic: sign-in with five roles, protected guides and APIs, workflows, and a live API behind **Try**. Live at [petstore.rapidocui.com](https://petstore.rapidocui.com/). |
-| [`large-apis/`](large-apis/) | GitHub's and Stripe's APIs, over 7 MB of OpenAPI each: how the portal splits and pre-renders a large spec, with measurements and a side-by-side comparison. |
+| [`large-apis/`](large-apis/) | **Pre-rendering:** GitHub's and Stripe's APIs, over 7 MB of OpenAPI each. How the portal splits and pre-renders a large spec, with measurements and a side-by-side comparison. |
 
 ## Running an example
 
