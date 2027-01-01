@@ -221,8 +221,8 @@ describe("what the pages say about the portal", () => {
     const files = parse(read("rapidoc.config.yaml")).workflows.map(({ file }) => path.basename(file, ".arazzo.yaml"));
     const used = fs
       .readdirSync(path.join(PETSTORE, "docs"), { recursive: true })
-      .filter((name) => name.endsWith(".markdoc"))
-      .flatMap((name) => [...read(`docs/${name}`).matchAll(/{% workflow document="([^"]+)"/g)].map((match) => match[1]));
+      .filter((name) => name.endsWith(".mdoc"))
+      .flatMap((name) => [...read(`docs/${name}`).matchAll(/{% workflow arazzo-id="([^"]+)"/g)].map((match) => match[1]));
     assert.deepEqual(used.sort(), files.sort());
   });
 });

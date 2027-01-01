@@ -5,7 +5,7 @@ description: Three calls anyone can make, as one workflow or by hand.
 
 Ordering takes three calls: find a pet, order it, check the order. Watch the workflow play, then press **Run workflow** to do it for real.
 
-{% workflow document="order-a-pet" id="orderPet" view="minimal" showInfo=false viewPicker=true animate="tour" title="Order a pet" /%}
+{% workflow arazzo-id="order-a-pet" workflow-id="orderPet" view="minimal" show-info=false show-view-picker=true animate="tour" title="Order a pet" /%}
 
 It passes the pet's `id` and the order's `id` along. If someone orders the pet first, it goes back and finds another.
 
@@ -15,6 +15,6 @@ Your order is in the store everyone shares, so the pet is free again after five 
 
 ## Only the order
 
-{% api-operation api="petstore" path="/store/order" method="post" title="Order a pet" /%}
+{% api-operation api-id="petstore" path="/store/order" method="post" title="Order a pet" /%}
 
 Send it twice for the same pet: the second answer is `409`, because the pet is `pending` now.

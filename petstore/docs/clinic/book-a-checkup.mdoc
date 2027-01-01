@@ -5,7 +5,7 @@ description: Two APIs, one booking, and a slot someone else wants too.
 
 The pet comes from the [Clinic API](/apis/clinic/), and the slot from the [Appointments API](/apis/appointments/). Sign in as a **pet owner** to run it.
 
-{% workflow document="book-a-checkup" id="bookCheckup" view="minimal" showInfo=false viewPicker=true animate="tour" title="Book a check-up" /%}
+{% workflow arazzo-id="book-a-checkup" workflow-id="bookCheckup" view="minimal" show-info=false show-view-picker=true animate="tour" title="Book a check-up" /%}
 
 ## When the slot is gone
 
@@ -28,4 +28,4 @@ async function book(patientId, vetId) {
 
 The slot goes back on the list.
 
-{% api-operation api="appointments" path="/bookings/{bookingId}" method="delete" collapsed=true /%}
+{% api-operation api-id="appointments" path="/bookings/{bookingId}" method="delete" collapsed=true /%}

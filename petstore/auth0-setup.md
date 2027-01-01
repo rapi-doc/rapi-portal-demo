@@ -60,7 +60,7 @@ The `http://localhost:8090` addresses of the earlier demo work for this one too.
 | `manager@rapidocui.com` | `store-manager` | exists; replace its old role |
 
 - [ ] Five accounts, one role each, with those passwords.
-- [ ] The same passwords in the table of `docs/sign-in-as.markdoc`.
+- [ ] The same passwords in the table of `docs/sign-in-as.mdoc`.
 - [ ] Visitors can't change it for the others: **Authentication → Database → Username-Password-Authentication → Disable Sign Ups** is on, and `owner@`, `vet@`, `partner@`, `review@` and `manager@` are mailboxes only you can read, because the sign-in page's **Forgot password** sends its link there.
 
 ## 5. Check it

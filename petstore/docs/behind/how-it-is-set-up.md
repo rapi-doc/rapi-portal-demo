@@ -25,8 +25,8 @@ Subfolders group the guides: `docs/store/`, `docs/clinic/`, `docs/staff/`. A pag
 
 **Markdoc** is Markdown with tags. One line puts a call that readers can try in the middle of a guide:
 
-```markdoc title="docs/store/order-a-pet.markdoc"
-{% api-operation api="petstore" path="/store/order" method="post" title="Order a pet" /%}
+```markdoc title="docs/store/order-a-pet.mdoc"
+{% api-operation api-id="petstore" path="/store/order" method="post" title="Order a pet" /%}
 ```
 
 [Other tags](https://portal.rapidocui.com/docs/writing/markdoc/) add workflows, steps and tabs. Calls are drawn by RapiDoc Mini, workflows by RapiFlow.
@@ -83,7 +83,7 @@ We changed:
 - **Colors:** forest green on cream for the light theme, sage on brown for the dark theme
 - **Logo:** one for each theme, and a tinted pair for the footer
 - **Footer:** its own greens, a strip of grass on top and one line of [links](https://portal.rapidocui.com/docs/configuration/footer/)
-- **Home page:** a single screen with our own picture, from [one Markdown file](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/docs/index.markdoc) ([how to write one](https://portal.rapidocui.com/docs/writing/markdown/))
+- **Home page:** a single screen with our own picture, from [one Markdown file](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/docs/index.mdoc) ([how to write one](https://portal.rapidocui.com/docs/writing/markdown/))
 
 Images go in the `public/` folder. The **logo** is set in the config under `site`, one file for each theme:
 
@@ -178,7 +178,7 @@ workflows:
 Then one [tag](https://portal.rapidocui.com/docs/writing/markdoc/#workflow) puts it on a page:
 
 ```markdoc
-{% workflow document="order-a-pet" id="orderPet" view="minimal" animate="tour" /%}
+{% workflow arazzo-id="order-a-pet" workflow-id="orderPet" view="minimal" animate="tour" /%}
 ```
 
 With `animate`, the diagram plays by itself, every branch included, without sending a request. **Run workflow** then makes the calls:

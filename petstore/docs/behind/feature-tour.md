@@ -7,7 +7,7 @@ Source links go to the [`petstore/`](https://github.com/rapi-doc/rapi-portal-dem
 
 | Feature | See it | Source |
 | :--- | :--- | :--- |
-| Live operation in a guide | [Find a pet](/docs/store/find-a-pet/) | [find-a-pet.markdoc](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/docs/store/find-a-pet.markdoc) |
+| Live operation in a guide | [Find a pet](/docs/store/find-a-pet/) | [find-a-pet.mdoc](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/docs/store/find-a-pet.mdoc) |
 | Workflow across two APIs, with a way back | [Book a check-up](/docs/clinic/book-a-checkup/) | [book-a-checkup.arazzo.yaml](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/workflows/book-a-checkup.arazzo.yaml) |
 | Workflow with a branch | [Adopt and vaccinate](/docs/staff/adopt-and-vaccinate/) | [adopt-and-vaccinate.arazzo.yaml](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/workflows/adopt-and-vaccinate.arazzo.yaml) |
 | Two versions, webhooks, a stream | [Appointments API](/apis/appointments/) | [appointments/v2.yaml](https://github.com/rapi-doc/rapi-portal-demo/blob/main/petstore/specs/appointments/v2.yaml) |
